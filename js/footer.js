@@ -17,6 +17,7 @@
               <span>Mobile Device<span style="color:var(--blue)"> Test</span></span>
             </a>
             <p>A free, browser-based diagnostic suite for testing your own phone &mdash; camera, mic, touch screen, sensors, battery, and more.</p>
+            <a href="https://www.producthunt.com/products/mobile-device-testing-tools/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-mobile&#0045;device&#0045;testing&#0045;tools" target="_blank" rel="noopener noreferrer"><img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1387432&theme=light" alt="Mobile&#0032;Device&#0032;Testing&#0032;Tools - Check&#0032;Your&#0032;Phone&#0039;s&#0032;Hardware&#0032;&#0038;&#0032;Features&#0032;Online | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
           </div>
 
           <div class="footer-col">
