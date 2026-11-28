@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8148292690390336" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX1WML85WK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DX1WML85WK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Link Generator — Create wa.me Chat Links with Message</title>
+<meta name="description" content="Free WhatsApp link generator. Create a wa.me click-to-chat link with a pre-filled message, copy it or get HTML button code. No signup, no saving numbers.">
+<meta name="keywords" content="whatsapp link generator, wa.me link generator, whatsapp chat link, click to chat link, whatsapp link with message, create whatsapp link">
+<meta name="author" content="Mobile Device Testing Suite">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mobiledevice.github.io/wa-link-generator">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23128C4A%22/><text x=%2250%22 y=%2268%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22>%F0%9F%92%AC</text></svg>">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mobile Device Testing Suite">
+<meta property="og:title" content="WhatsApp Link Generator — Create wa.me Chat Links">
+<meta property="og:description" content="Build a click-to-chat WhatsApp link with a ready-made message. Copy the link or the HTML button code in one click.">
+<meta property="og:url" content="https://mobiledevice.github.io/wa-link-generator">
+<meta property="og:image" content="https://mobiledevice.github.io/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WhatsApp Link Generator — Create wa.me Chat Links">
+<meta name="twitter:description" content="Free click-to-chat link generator with pre-filled message and HTML button code.">
+<meta name="twitter:image" content="https://mobiledevice.github.io/images/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+
+<style>
+  :root { --wa: #128C4A; --wa-dim: #E3F7EC; }
+  .wg-hero { padding: 64px 0 80px; border-bottom: 1px dashed var(--border); }
+  .wg-hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+  .wg-hero h1 { font-size: clamp(32px, 5vw, 52px); }
+  .wg-hero .lead { font-size: 18px; max-width: 46ch; }
+  .wg-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .wg-badges li { font-size: 13.5px; font-weight: 500; background: var(--wa-dim); color: #0B5A30; border-radius: 999px; padding: 4px 12px; }
+
+  .wg-tool { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 24px; }
+  .wg-field { margin-bottom: 16px; }
+  .wg-field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--ink); }
+  .wg-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; }
+  .wg-tool select, .wg-tool input, .wg-tool textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 12px;
+  }
+  .wg-tool textarea { min-height: 96px; resize: vertical; }
+  .wg-tool :focus-visible, .wg-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+  .wg-hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .wg-error { color: #B42318; font-size: 13.5px; min-height: 1.4em; margin: 0 0 8px; }
+
+  .wg-output { background: var(--surface-sunken); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px; }
+  .wg-output .mono { display: block; font-size: 13.5px; word-break: break-all; color: var(--ink); min-height: 1.6em; }
+  .wg-output .placeholder { color: var(--muted); }
+  .wg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .wg-btn { font: inherit; font-weight: 600; font-size: 15px; border-radius: var(--radius-sm); padding: 11px 18px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .wg-btn:hover { border-color: var(--ink); }
+  .wg-btn-wa { background: var(--wa); border-color: var(--wa); color: #fff; }
+  .wg-btn-wa:hover { background: #0D6E3A; border-color: #0D6E3A; }
+  .wg-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .wg-status { font-size: 14px; color: var(--wa); min-height: 1.4em; margin: 10px 0 0; font-weight: 600; }
+
+  .wg-preview { margin-top: 18px; background: #E7DDD3; border-radius: var(--radius-sm); padding: 14px; }
+  .wg-bubble { margin-left: auto; max-width: 85%; background: #D9FDD3; border-radius: 10px 10px 2px 10px; padding: 8px 12px; font-size: 14.5px; color: #111; white-space: pre-wrap; word-break: break-word; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+  .wg-preview small { display: block; font-size: 12px; color: #54656F; margin-bottom: 8px; }
+  details.wg-code { margin-top: 14px; }
+  details.wg-code summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  details.wg-code pre { margin: 10px 0 8px; padding: 12px; background: #0D1117; color: #E6EDF3; border-radius: var(--radius-sm); font-size: 12.5px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+
+  .wg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .wg-split figure { margin: 0; background: var(--wa-dim); border-radius: var(--radius); padding: 24px; }
+  .wg-split figcaption { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  .wg-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .wg-steps li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; counter-increment: s; }
+  .wg-steps li::before { content: counter(s); display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--wa); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .wg-steps h3 { font-size: 19px; }
+
+  .wg-uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .wg-uses article { border-left: 3px solid var(--wa); padding: 4px 0 4px 16px; }
+  .wg-uses h3 { font-size: 18px; }
+
+  .wg-anatomy { font-family: var(--font-mono); font-size: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; overflow-x: auto; white-space: nowrap; }
+  .wg-anatomy b:nth-of-type(1) { color: var(--blue); } .wg-anatomy b:nth-of-type(2) { color: var(--purple); } .wg-anatomy b:nth-of-type(3) { color: var(--orange); }
+  .wg-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+  .wg-table th, .wg-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-soft); }
+  .wg-table th { font-family: var(--font-display); }
+
+  .wg-faq { max-width: 780px; margin: 0 auto; }
+  .wg-faq details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; padding: 0 18px; }
+  .wg-faq summary { cursor: pointer; font-weight: 600; padding: 16px 0; font-family: var(--font-display); font-size: 17px; }
+  .wg-faq details[open] summary { border-bottom: 1px solid var(--border-soft); margin-bottom: 12px; }
+
+  .wg-more { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+
+  @media (max-width: 860px) {
+    .wg-hero { padding: 40px 0 56px; }
+    .wg-hero-grid, .wg-split { grid-template-columns: 1fr; gap: 32px; }
+    .wg-steps { grid-template-columns: 1fr; }
+    .wg-split .wg-img { order: -1; }
+  }
+  @media (max-width: 480px) {
+    .wg-row { grid-template-columns: 1fr; }
+    .wg-tool { padding: 18px; }
+    .wg-actions .wg-btn { flex: 1 1 100%; justify-content: center; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "WhatsApp Link Generator",
+  "url": "https://mobiledevice.github.io/wa-link-generator",
+  "description": "Create a click-to-chat WhatsApp link (wa.me) with a pre-filled message and copy the link or HTML button code.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Mobile Device Testing Suite", "url": "https://mobiledevice.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mobiledevice.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "WhatsApp Link Generator", "item": "https://mobiledevice.github.io/wa-link-generator" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to create a WhatsApp link with a pre-filled message",
+  "totalTime": "PT1M",
+  "step": [
+    { "@type": "HowToStep", "name": "Enter the phone number", "text": "Choose the country code and type the WhatsApp number without spaces or symbols." },
+    { "@type": "HowToStep", "name": "Write the message", "text": "Add the text people will see ready to send when the chat opens. This step is optional." },
+    { "@type": "HowToStep", "name": "Copy or open the link", "text": "Copy the wa.me link, copy the HTML button code, or open the chat to test it." }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a WhatsApp link?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A WhatsApp link is a wa.me URL that opens a chat with a specific phone number. Anyone who taps it can message you without saving your number first." } },
+    { "@type": "Question", "name": "How do I make a WhatsApp link with a message?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Enter the number in international format, type your message, and the generator builds a link in the form wa.me/NUMBER?text=YOUR_MESSAGE with the text URL-encoded." } },
+    { "@type": "Question", "name": "Should I include the plus sign or leading zero?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Use the country code followed by the number, digits only. Drop the plus sign, spaces, dashes and any leading zeros of the local number." } },
+    { "@type": "Question", "name": "Does the link work on desktop and mobile?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. On phones it opens the WhatsApp app. On computers it opens WhatsApp Desktop or WhatsApp Web." } },
+    { "@type": "Question", "name": "Is the WhatsApp link generator free and private?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free, needs no account, and runs entirely in your browser. The number and message you type are not sent to any server." } },
+    { "@type": "Question", "name": "Does it work for WhatsApp Business?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. WhatsApp Business numbers use the same wa.me format, so the same link works for both apps." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Header component mounts here (js/header.js) -->
+<header id="site-header"></header>
+
+<main>
+<!-- 1. Hero + generator -->
+<section class="wg-hero" aria-labelledby="h1">
+  <div class="container wg-hero-grid">
+    <div>
+      <span class="eyebrow">Free tool</span>
+      <h1 id="h1">WhatsApp Link Generator</h1>
+      <p class="lead">Turn any phone number into a click-to-chat link. Add a ready-made message, copy the link, and share it anywhere: bios, emails, QR posters, websites.</p>
+      <ul class="wg-badges">
+        <li>No signup</li><li>Runs in your browser</li><li>Works with WhatsApp Business</li>
+      </ul>
+    </div>
+
+    <div class="wg-tool" id="tool">
+      <div class="wg-field">
+        <label for="wg-phone">WhatsApp number</label>
+        <div class="wg-row">
+          <select id="wg-cc" aria-label="Country code"></select>
+          <input id="wg-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="300 1234567">
+        </div>
+        <p class="wg-hint">Pick a country, or choose “Other” and type the full number with its country code.</p>
+      </div>
+      <div class="wg-field">
+        <label for="wg-msg">Pre-filled message <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <textarea id="wg-msg" maxlength="1000" placeholder="Hi! I saw your website and I'd like to know more."></textarea>
+      </div>
+      <p class="wg-error" id="wg-err" role="alert"></p>
+
+      <div class="wg-output"><span class="mono placeholder" id="wg-link">Your link will appear here</span></div>
+      <div class="wg-actions">
+        <button type="button" class="wg-btn wg-btn-wa" id="wg-copy">Copy link</button>
+        <a class="wg-btn" id="wg-open" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open chat</a>
+        <button type="button" class="wg-btn" id="wg-share">Share</button>
+      </div>
+      <p class="wg-status" id="wg-status" role="status" aria-live="polite"></p>
+
+      <div class="wg-preview" aria-label="Message preview">
+        <small>Preview of what the chat shows</small>
+        <div class="wg-bubble" id="wg-bubble">Your message appears here</div>
+      </div>
+
+      <details class="wg-code">
+        <summary>Get HTML button code</summary>
+        <pre id="wg-html">Enter a number to generate code.</pre>
+        <button type="button" class="wg-btn" id="wg-copyhtml">Copy HTML</button>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 2. How it works -->
+<section class="section" id="how-it-works" aria-labelledby="how-h">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="how-h">How to create a WhatsApp link in three steps</h2>
+      <p>The whole process takes under a minute and needs nothing installed.</p>
+    </div>
+    <ol class="wg-steps">
+      <li><h3>Enter the number</h3><p>Select the country code and type the number. Spaces, dashes and a leading zero are removed for you.</p></li>
+      <li><h3>Write a message</h3><p>Add the text people will see ready to send. Leave it empty to open a blank chat.</p></li>
+      <li><h3>Copy and share</h3><p>Copy the link, test it with Open chat, or grab the HTML button code for your website.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. Text + image -->
+<section class="section section-alt" id="what-is" aria-labelledby="what-h">
+  <div class="container wg-split">
+    <div>
+      <h2 id="what-h">What is a WhatsApp click-to-chat link?</h2>
+      <p>A WhatsApp link is a short <strong>wa.me</strong> URL tied to one phone number. When someone taps it, WhatsApp opens a conversation with that number, with your message already typed in.</p>
+      <p>Visitors do not need to save your contact, search for your name or copy a number by hand. That removes the small bits of friction that make people give up before they message you.</p>
+      <p>The same link works on Android, iPhone, WhatsApp Desktop and WhatsApp Web, for personal and Business accounts.</p>
+    </div>
+    <figure class="wg-img">
+      <svg viewBox="0 0 360 400" role="img" aria-labelledby="fig-t fig-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-t">Phone showing a WhatsApp chat opened from a link</title>
+        <desc id="fig-d">A smartphone with a chat that already contains a typed message, next to a link chip reading wa.me.</desc>
+        <rect x="90" y="14" width="180" height="372" rx="28" fill="#1B1F23"/>
+        <rect x="100" y="30" width="160" height="340" rx="18" fill="#E7DDD3"/>
+        <rect x="100" y="30" width="160" height="44" rx="18" fill="#128C4A"/>
+        <rect x="100" y="56" width="160" height="18" fill="#128C4A"/>
+        <circle cx="124" cy="52" r="10" fill="#fff" opacity=".9"/>
+        <rect x="142" y="46" width="70" height="8" rx="4" fill="#fff"/>
+        <rect x="118" y="100" width="110" height="34" rx="10" fill="#fff"/>
+        <rect x="130" y="112" width="70" height="6" rx="3" fill="#C9D1D9"/>
+        <rect x="150" y="150" width="100" height="50" rx="10" fill="#D9FDD3"/>
+        <rect x="162" y="162" width="70" height="6" rx="3" fill="#7AA88A"/>
+        <rect x="162" y="176" width="50" height="6" rx="3" fill="#7AA88A"/>
+        <rect x="110" y="330" width="140" height="28" rx="14" fill="#fff"/>
+        <rect x="124" y="341" width="80" height="6" rx="3" fill="#C9D1D9"/>
+        <rect x="20" y="214" width="110" height="38" rx="19" fill="#fff" stroke="#128C4A" stroke-width="2"/>
+        <text x="75" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#0B5A30" font-weight="600">wa.me/…</text>
+        <path d="M130 233 C150 233 150 190 160 190" fill="none" stroke="#128C4A" stroke-width="2" stroke-dasharray="4 4"/>
+      </svg>
+      <figcaption>One tap on the link opens the chat with your message ready to send.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. Use cases -->
+<section class="section" id="use-cases" aria-labelledby="use-h">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="use-h">Where a WhatsApp link helps</h2>
+      <p>Put the link anywhere people already click.</p>
+    </div>
+    <div class="wg-uses">
+      <article><h3>Website and landing pages</h3><p>Add a “Chat with us” button so visitors can ask a question without filling in a form.</p></article>
+      <article><h3>Social media bios</h3><p>Instagram, Facebook, X and TikTok bios accept one link. Point it at your WhatsApp chat.</p></article>
+      <article><h3>Email signatures</h3><p>Give clients a faster way to reach you than replying to a long email thread.</p></article>
+      <article><h3>Online shops and support</h3><p>Pre-fill the message with a product name or order topic so you know what each chat is about.</p></article>
+      <article><h3>Print and QR codes</h3><p>Paste the link into any QR code maker to put it on flyers, menus and shop windows.</p></article>
+      <article><h3>Ads and campaigns</h3><p>Use a click-to-chat link as the destination for ads and newsletters, and track it with your own UTM tags.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Format guide -->
+<section class="section section-alt" id="format" aria-labelledby="fmt-h">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="fmt-h">WhatsApp link format and number rules</h2>
+      <p>Every link follows the same pattern. If a link fails, the number is usually the cause.</p>
+    </div>
+    <div class="wg-anatomy" aria-label="Link format example">https://wa.me/<b>923001234567</b>?text=<b>Hello%20there</b></div>
+    <table class="wg-table">
+      <caption class="sr-only" style="position:absolute;left:-9999px">Number format rules</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">Rule</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Number</th><td>Country code plus number, digits only</td></tr>
+        <tr><th scope="row">Plus sign</th><td>Leave it out</td></tr>
+        <tr><th scope="row">Leading zero</th><td>Remove it from the local number (0300… becomes 300…)</td></tr>
+        <tr><th scope="row">Message</th><td>URL-encoded after <span class="mono">?text=</span>; the generator does this for you</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. Privacy / why use -->
+<section class="section" id="why" aria-labelledby="why-h">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="why-h">Why use this generator</h2>
+      <p>Built to do one job quickly, with nothing between you and your link.</p>
+    </div>
+    <div class="wg-uses">
+      <article><h3>Private by design</h3><p>Your number and message stay in your browser. Nothing is uploaded or stored.</p></article>
+      <article><h3>Correct encoding</h3><p>Emojis, line breaks, ampersands and non-English text are encoded so the message arrives intact.</p></article>
+      <article><h3>Live preview</h3><p>See the message as a chat bubble before you share, and test the real chat with one tap.</p></article>
+      <article><h3>Made for phones</h3><p>Large tap targets and a layout that fits small screens, so you can build links on the go.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="section section-alt" id="faq" aria-labelledby="faq-h">
+  <div class="container">
+    <div class="section-head center"><h2 id="faq-h">WhatsApp link generator FAQ</h2></div>
+    <div class="wg-faq">
+      <details><summary>What is a WhatsApp link?</summary><p>A WhatsApp link is a wa.me URL that opens a chat with a specific phone number. Anyone who taps it can message you without saving your number first.</p></details>
+      <details><summary>How do I make a WhatsApp link with a message?</summary><p>Enter the number in international format and type your message. The generator builds a link in the form wa.me/NUMBER?text=YOUR_MESSAGE with the text URL-encoded.</p></details>
+      <details><summary>Should I include the plus sign or leading zero?</summary><p>No. Use the country code followed by the number, digits only. Drop the plus sign, spaces, dashes and any leading zeros of the local number.</p></details>
+      <details><summary>Does the link work on desktop and mobile?</summary><p>Yes. On phones it opens the WhatsApp app. On computers it opens WhatsApp Desktop or WhatsApp Web.</p></details>
+      <details><summary>Is the WhatsApp link generator free and private?</summary><p>Yes. It is free, needs no account, and runs entirely in your browser. The number and message you type are not sent to any server.</p></details>
+      <details><summary>Does it work for WhatsApp Business?</summary><p>Yes. WhatsApp Business numbers use the same wa.me format, so the same link works for both apps.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="section" aria-labelledby="cta-h">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="cta-h">Ready to create your link?</h2>
+      <p>Jump back to the generator, or check your phone with our other free browser tests.</p>
+    </div>
+    <div class="wg-more">
+      <a class="btn btn-primary" href="#tool">Generate a WhatsApp link</a>
+      <a class="btn btn-ghost" href="/battery-test">Battery health check</a>
+      <a class="btn btn-ghost" href="/">Browse all tools</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer component mounts here (js/footer.js) -->
+<footer id="site-footer"></footer>
+
+<script src="/js/header.js"></script>
+<script src="/js/footer.js"></script>
+<script src="/js/sidebar.js"></script>
+<script>
+(function () {
+  var countries = [["Pakistan","92"],["India","91"],["United States / Canada","1"],["United Kingdom","44"],["United Arab Emirates","971"],["Saudi Arabia","966"],["Bangladesh","880"],["Nigeria","234"],["Egypt","20"],["Turkey","90"],["Indonesia","62"],["Malaysia","60"],["Singapore","65"],["Philippines","63"],["Australia","61"],["Germany","49"],["France","33"],["Spain","34"],["Italy","39"],["Brazil","55"],["Mexico","52"],["Argentina","54"],["Colombia","57"],["South Africa","27"],["Kenya","254"],["Russia","7"]];
+  var $ = function (id) { return document.getElementById(id); };
+  var cc = $("wg-cc"), phone = $("wg-phone"), msg = $("wg-msg"), err = $("wg-err"),
+      linkEl = $("wg-link"), openEl = $("wg-open"), status = $("wg-status"),
+      bubble = $("wg-bubble"), htmlEl = $("wg-html");
+  var link = "", timer;
+
+  cc.innerHTML = '<option value="">Other (full number)</option>' +
+    countries.map(function (c) { return '<option value="' + c[1] + '">' + c[0] + ' (+' + c[1] + ')</option>'; }).join("");
+  cc.value = "";
+
+  function say(t) { status.textContent = t; clearTimeout(timer); timer = setTimeout(function () { status.textContent = ""; }, 2500); }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+
+  function build() {
+    var raw = phone.value.trim(), code = cc.value, digits = raw.replace(/\D/g, "");
+    var text = msg.value;
+    bubble.textContent = text.trim() || "Your message appears here";
+    link = ""; err.textContent = "";
+    if (digits) {
+      if (code && raw.charAt(0) !== "+") {
+        digits = digits.replace(/^0+/, "");
+        if (digits.indexOf(code) !== 0 || digits.length < 11) digits = code + digits;
+      } else { digits = digits.replace(/^00/, ""); }
+      if (digits.length < 8 || digits.length > 15) {
+        err.textContent = "Enter a valid number: 8 to 15 digits including the country code.";
+      } else {
+        link = "https://wa.me/" + digits + (text.trim() ? "?text=" + encodeURIComponent(text) : "");
+      }
+    }
+    linkEl.textContent = link || "Your link will appear here";
+    linkEl.className = "mono" + (link ? "" : " placeholder");
+    openEl.href = link || "#";
+    openEl.setAttribute("aria-disabled", link ? "false" : "true");
+    htmlEl.textContent = link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>' : "Enter a number to generate code.";
+  }
+
+  function copy(text, ok) {
+    if (!text) { say("Enter a valid number first."); return; }
+    var done = function () { say(ok); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { say("Copy failed. Select the text and copy it manually."); }
+      document.body.removeChild(t);
+    }
+  }
+
+  $("wg-copy").addEventListener("click", function () { copy(link, "Link copied."); });
+  $("wg-copyhtml").addEventListener("click", function () { copy(link ? htmlEl.textContent : "", "HTML copied."); });
+  $("wg-share").addEventListener("click", function () {
+    if (!link) { say("Enter a valid number first."); return; }
+    if (navigator.share) { navigator.share({ title: "Chat on WhatsApp", url: link }).catch(function () {}); }
+    else { copy(link, "Link copied."); }
+  });
+  openEl.addEventListener("click", function (e) { if (!link) e.preventDefault(); });
+  [cc, phone, msg].forEach(function (el) { el.addEventListener("input", build); });
+  build();
+})();
+</script>
+</body>
+</html>
