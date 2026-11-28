@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8148292690390336" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX1WML85WK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DX1WML85WK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Timestamp Generator — Create &lt;t:&gt; Timestamps for Any Timezone</title>
+<meta name="description" content="Free Discord timestamp generator. Pick a date, time and timezone and copy all 7 Discord timestamp formats, including relative time. Includes Unix converter and live preview.">
+<meta name="keywords" content="discord timestamp generator, discord timestamp, discord time converter, discord relative time, unix timestamp discord, discord t: timestamp, discord timestamp format">
+<meta name="author" content="Mobile Device Testing Suite">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mobiledevice.github.io/timestamp-generator">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%234752C4%22/><text x=%2250%22 y=%2268%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22>%E2%8F%B0</text></svg>">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mobile Device Testing Suite">
+<meta property="og:title" content="Discord Timestamp Generator — Copy &lt;t:&gt; Codes for Any Timezone">
+<meta property="og:description" content="Create Discord timestamps that show the right time for every member. All 7 formats, live preview and Unix converter.">
+<meta property="og:url" content="https://mobiledevice.github.io/timestamp-generator">
+<meta property="og:image" content="https://mobiledevice.github.io/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discord Timestamp Generator">
+<meta name="twitter:description" content="Pick a time, copy the code, and every member sees it in their own timezone.">
+<meta name="twitter:image" content="https://mobiledevice.github.io/images/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+
+<style>
+  :root { --dc: #4752C4; --dc-dim: #E8EAFB; }
+  .td-hero { padding: 56px 0 72px; border-bottom: 1px dashed var(--border); }
+  .td-hero h1 { font-size: clamp(32px, 5vw, 52px); }
+  .td-hero .lead { font-size: 18px; max-width: 60ch; }
+  .td-app { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; margin-top: 32px; align-items: start; }
+  .td-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 22px; }
+  .td-card h2 { font-size: 20px; margin-bottom: 14px; }
+  .td-f { margin-bottom: 14px; }
+  .td-f label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .td-card input, .td-card select, .td-card textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 11px; }
+  .td-card textarea { min-height: 64px; resize: vertical; font-family: var(--font-mono); font-size: 14px; }
+  .td-card :focus-visible, .td-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+  .td-hint { font-size: 13px; color: var(--muted); margin: 5px 0 0; }
+  .td-err { color: #B42318; font-size: 13.5px; min-height: 1.3em; margin: 0 0 6px; }
+  .td-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .td-btn { font: inherit; font-weight: 600; font-size: 14px; border-radius: var(--radius-sm); padding: 9px 14px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+  .td-btn:hover { border-color: var(--ink); }
+  .td-btn-dc { background: var(--dc); border-color: var(--dc); color: #fff; }
+  .td-btn-dc:hover { background: #3A44A8; border-color: #3A44A8; }
+  .td-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .td-out { display: grid; gap: 8px; }
+  .td-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); }
+  .td-row b { font-size: 13px; color: var(--muted); font-weight: 600; grid-column: 1 / -1; }
+  .td-code { font-family: var(--font-mono); font-size: 13.5px; background: var(--surface-sunken); border-radius: 4px; padding: 2px 6px; word-break: break-all; }
+  .td-val { grid-column: 1; font-size: 15px; font-weight: 500; }
+  .td-row .td-btn { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+  .td-status { min-height: 1.4em; font-size: 14px; font-weight: 600; color: var(--dc); margin: 10px 0 0; }
+
+  .td-dc { background: #313338; color: #DBDEE1; border-radius: 8px; padding: 14px 16px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.5; margin-top: 8px; word-break: break-word; }
+  .td-dc .u { color: #fff; font-weight: 600; margin-right: 8px; }
+  .td-dc .bot { font-size: 10px; background: #5865F2; color: #fff; padding: 1px 5px; border-radius: 3px; vertical-align: 1px; margin-right: 8px; }
+  .td-chip { background: rgba(78,80,88,.6); color: #DBDEE1; padding: 0 3px; border-radius: 3px; }
+  .td-world { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
+  .td-world div { background: var(--surface-alt); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 13.5px; }
+  .td-world strong { display: block; font-size: 12.5px; color: var(--muted); }
+
+  .td-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .td-split figure { margin: 0; background: var(--dc-dim); border-radius: var(--radius); padding: 22px; }
+  .td-split figcaption { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+  .td-tablewrap { overflow-x: auto; }
+  .td-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .td-table th, .td-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+  .td-table th { font-family: var(--font-display); }
+  .td-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .td-steps li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; counter-increment: s; }
+  .td-steps li::before { content: counter(s); display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--dc); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .td-steps h3 { font-size: 19px; }
+  .td-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+  .td-grid article { border-left: 3px solid var(--dc); padding: 4px 0 4px 16px; }
+  .td-grid h3 { font-size: 18px; }
+  .td-faq { max-width: 780px; margin: 0 auto; }
+  .td-faq details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; padding: 0 18px; }
+  .td-faq summary { cursor: pointer; font-weight: 600; padding: 16px 0; font-family: var(--font-display); font-size: 17px; }
+  .td-faq details[open] summary { border-bottom: 1px solid var(--border-soft); margin-bottom: 12px; }
+  .td-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+  @media (max-width: 900px) {
+    .td-hero { padding: 40px 0 48px; }
+    .td-app, .td-split { grid-template-columns: 1fr; gap: 28px; }
+    .td-split .td-img { order: -1; }
+  }
+  @media (max-width: 480px) { .td-card { padding: 16px; } .td-two { grid-template-columns: 1fr; } .td-row { grid-template-columns: 1fr; } .td-row .td-btn { grid-column: 1; grid-row: auto; } }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Discord Timestamp Generator",
+  "url": "https://mobiledevice.github.io/timestamp-generator",
+  "description": "Generate Discord timestamp codes for any date, time and timezone. Copy all seven formats, convert Unix timestamps and preview the result.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "featureList": ["All 7 Discord timestamp formats", "Timezone picker with daylight saving support", "Unix timestamp converter", "Decode existing Discord timestamp codes", "Live Discord-style preview", "World clock view", "Message template builder"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Mobile Device Testing Suite", "url": "https://mobiledevice.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mobiledevice.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Discord Timestamp Generator", "item": "https://mobiledevice.github.io/timestamp-generator" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to make a Discord timestamp",
+  "totalTime": "PT1M",
+  "step": [
+    { "@type": "HowToStep", "name": "Pick the date, time and timezone", "text": "Choose when your event happens and the timezone you are thinking in." },
+    { "@type": "HowToStep", "name": "Copy a format", "text": "Choose the format you want, such as full date and time or relative time, and press Copy." },
+    { "@type": "HowToStep", "name": "Paste into Discord", "text": "Paste the code into any message. Discord shows it in each reader's own timezone." }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a Discord timestamp?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A Discord timestamp is a code like <t:1700000000:F> that Discord replaces with a date and time. Every reader sees it converted to their own timezone and language." } },
+    { "@type": "Question", "name": "How do I make a Discord timestamp?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pick a date, time and timezone in the generator, copy the format you want and paste it into your Discord message." } },
+    { "@type": "Question", "name": "What are the Discord timestamp formats?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There are seven: t short time, T long time, d short date, D long date, f short date and time, F long date and time, and R relative time such as in 2 hours." } },
+    { "@type": "Question", "name": "Why does everyone see a different time?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Discord timestamps store a single moment in time as a Unix timestamp. Each reader's app converts that moment to their local timezone, which is what makes them useful for international communities." } },
+    { "@type": "Question", "name": "Does it handle daylight saving time?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The generator uses the timezone rules built into your browser, so the correct offset is applied for the date you pick." } },
+    { "@type": "Question", "name": "Can I turn a Unix timestamp or existing code back into a date?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste a Unix timestamp in seconds or milliseconds, or a full Discord code, into the Unix timestamp field and the date and time update." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Header component mounts here (js/header.js) -->
+<header id="site-header"></header>
+
+<main>
+<!-- 1. Hero + tool -->
+<section class="td-hero" aria-labelledby="h1">
+  <div class="container">
+    <span class="eyebrow">Free tool</span>
+    <h1 id="h1">Discord Timestamp Generator</h1>
+    <p class="lead">Pick a date and time, copy a code, and every member sees it in their own timezone. All seven Discord formats, with a live preview.</p>
+
+    <div class="td-app" id="tool">
+      <div class="td-card">
+        <h2>Choose the time</h2>
+        <div class="td-quick" role="group" aria-label="Quick adjustments">
+          <button type="button" class="td-btn td-btn-dc" data-add="0">Now</button>
+          <button type="button" class="td-btn" data-add="3600">+1 hour</button>
+          <button type="button" class="td-btn" data-add="86400">+1 day</button>
+          <button type="button" class="td-btn" data-add="604800">+1 week</button>
+        </div>
+        <div class="td-f">
+          <label for="dt">Date and time</label>
+          <input id="dt" type="datetime-local" step="1">
+        </div>
+        <div class="td-f">
+          <label for="tz">Timezone</label>
+          <select id="tz"></select>
+          <p class="td-hint" id="off"></p>
+        </div>
+        <div class="td-f">
+          <label for="unix">Unix timestamp (seconds)</label>
+          <input id="unix" type="text" inputmode="numeric" autocomplete="off" placeholder="1700000000 or &lt;t:1700000000:R&gt;">
+          <p class="td-hint">Paste a Unix time (seconds or milliseconds) or an existing Discord code to decode it.</p>
+        </div>
+        <p class="td-err" id="err" role="alert"></p>
+        <div class="td-f">
+          <label for="loc">Preview language and region</label>
+          <select id="loc">
+            <option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="de-DE">Deutsch</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="pt-BR">Português (Brasil)</option><option value="ru-RU">Русский</option><option value="ja-JP">日本語</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <div class="td-card">
+          <h2>Copy a format</h2>
+          <div class="td-out" id="out"></div>
+          <div class="td-quick" style="margin:12px 0 0">
+            <button type="button" class="td-btn" id="copyUnix">Copy Unix time</button>
+            <button type="button" class="td-btn" id="copyAll">Copy all formats</button>
+          </div>
+          <p class="td-status" id="status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="td-card" style="margin-top:20px">
+          <h2>Message builder</h2>
+          <div class="td-f">
+            <label for="tpl">Message (use {t} {T} {d} {D} {f} {F} {R})</label>
+            <textarea id="tpl">Event starts {F} ({R})</textarea>
+          </div>
+          <div class="td-dc" aria-label="Discord message preview"><span class="u">You</span><span class="bot">APP</span><span id="tplPrev"></span></div>
+          <div class="td-quick" style="margin:12px 0 0"><button type="button" class="td-btn td-btn-dc" id="copyTpl">Copy message</button></div>
+          <h3 style="font-size:16px;margin:18px 0 0">The same moment around the world</h3>
+          <div class="td-world" id="world"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Formats -->
+<section class="section" id="formats" aria-labelledby="fmt-h">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="fmt-h">All Discord timestamp formats</h2>
+      <p>Add a letter after the Unix time to change how Discord displays it. Without a letter, Discord uses the short date and time style.</p>
+    </div>
+    <div class="td-tablewrap">
+      <table class="td-table">
+        <thead><tr><th scope="col">Style</th><th scope="col">Code</th><th scope="col">Example output</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Short time</th><td class="mono">&lt;t:1700000000:t&gt;</td><td>10:13 PM</td></tr>
+          <tr><th scope="row">Long time</th><td class="mono">&lt;t:1700000000:T&gt;</td><td>10:13:20 PM</td></tr>
+          <tr><th scope="row">Short date</th><td class="mono">&lt;t:1700000000:d&gt;</td><td>11/14/2023</td></tr>
+          <tr><th scope="row">Long date</th><td class="mono">&lt;t:1700000000:D&gt;</td><td>November 14, 2023</td></tr>
+          <tr><th scope="row">Short date/time</th><td class="mono">&lt;t:1700000000:f&gt;</td><td>November 14, 2023 at 10:13 PM</td></tr>
+          <tr><th scope="row">Long date/time</th><td class="mono">&lt;t:1700000000:F&gt;</td><td>Tuesday, November 14, 2023 at 10:13 PM</td></tr>
+          <tr><th scope="row">Relative</th><td class="mono">&lt;t:1700000000:R&gt;</td><td>2 hours ago, in 3 days</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="td-hint" style="margin-top:12px">Examples are for a US English viewer in UTC. Your readers will see their own timezone and language.</p>
+  </div>
+</section>
+
+<!-- 3. Text + image -->
+<section class="section section-alt" id="why" aria-labelledby="why-h">
+  <div class="container td-split">
+    <div>
+      <h2 id="why-h">One code, the right time for everyone</h2>
+      <p>Writing “8 PM EST” in a server with members across the world forces everyone to do maths. Some guess wrong and miss the event.</p>
+      <p>A Discord timestamp stores one exact moment as a Unix number. When a member opens the message, Discord converts it to their own clock and language. A member in Tokyo and a member in Toronto read the same code and each see the correct local time.</p>
+      <p>The relative format adds a live countdown, such as “in 2 hours”, that keeps updating while the message stays on screen.</p>
+    </div>
+    <figure class="td-img">
+      <svg viewBox="0 0 400 290" role="img" aria-labelledby="f-t f-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="f-t">One Discord timestamp showing different local times</title>
+        <desc id="f-d">A Discord message containing a timestamp code with three arrows pointing to readers in New York, London and Tokyo, each seeing a different local time.</desc>
+        <rect x="20" y="14" width="360" height="74" rx="10" fill="#313338"/>
+        <circle cx="46" cy="40" r="14" fill="#5865F2"/>
+        <rect x="68" y="28" width="60" height="8" rx="4" fill="#fff"/>
+        <rect x="68" y="46" width="108" height="14" rx="3" fill="#4E5058"/><text x="74" y="57" font-family="JetBrains Mono, monospace" font-size="10" fill="#DBDEE1">&lt;t:1700000000:F&gt;</text>
+        <path d="M200 92 V112 M200 112 L80 140 M200 112 L320 140 M200 112 V140" stroke="#4752C4" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+        <g font-family="Inter, sans-serif" text-anchor="middle">
+          <rect x="20" y="140" width="120" height="86" rx="10" fill="#fff" stroke="#C7CCF2"/><text x="80" y="164" font-size="13" font-weight="700" fill="#1B1F23">New York</text><text x="80" y="190" font-size="18" font-weight="700" fill="#4752C4">5:13 PM</text><text x="80" y="212" font-size="11" fill="#6E7681">Tue, Nov 14</text>
+          <rect x="140" y="140" width="120" height="86" rx="10" fill="#fff" stroke="#C7CCF2"/><text x="200" y="164" font-size="13" font-weight="700" fill="#1B1F23">London</text><text x="200" y="190" font-size="18" font-weight="700" fill="#4752C4">10:13 PM</text><text x="200" y="212" font-size="11" fill="#6E7681">Tue, Nov 14</text>
+          <rect x="260" y="140" width="120" height="86" rx="10" fill="#fff" stroke="#C7CCF2"/><text x="320" y="164" font-size="13" font-weight="700" fill="#1B1F23">Tokyo</text><text x="320" y="190" font-size="18" font-weight="700" fill="#4752C4">7:13 AM</text><text x="320" y="212" font-size="11" fill="#6E7681">Wed, Nov 15</text>
+        </g>
+        <text x="200" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#6E7681">Same moment, converted for each reader</text>
+      </svg>
+      <figcaption>The same timestamp shows a different local time to each reader.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. How to -->
+<section class="section" id="how-to" aria-labelledby="how-h">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="how-h">How to make a Discord timestamp</h2>
+      <p>Three steps, no account needed.</p>
+    </div>
+    <ol class="td-steps">
+      <li><h3>Set the time</h3><p>Choose the date and time and the timezone you are planning in. Use the quick buttons for “in an hour” style events.</p></li>
+      <li><h3>Pick a format</h3><p>Copy the style that fits: full date for announcements, relative time for countdowns, short time for daily schedules.</p></li>
+      <li><h3>Paste in Discord</h3><p>Paste the code into any channel, event description or announcement. Discord turns it into a readable time.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Use cases -->
+<section class="section section-alt" id="use-cases" aria-labelledby="use-h">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="use-h">Where Discord timestamps help</h2>
+      <p>Anywhere a time matters to people in different places.</p>
+    </div>
+    <div class="td-grid">
+      <article><h3>Game nights and raids</h3><p>Post the start time once and let every player see it in their own clock.</p></article>
+      <article><h3>Community events</h3><p>Use the long date and time for announcements, with a relative countdown beside it.</p></article>
+      <article><h3>Giveaways and deadlines</h3><p>Show when entries close so nobody has to convert timezones.</p></article>
+      <article><h3>Bots and webhooks</h3><p>Developers can generate the same code from any Unix time and send it in embeds or messages.</p></article>
+      <article><h3>Study and work groups</h3><p>Share meeting times with members who live in different countries.</p></article>
+      <article><h3>Server rules and schedules</h3><p>Post recurring times like weekly reset or office hours with a clear local conversion.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Advanced -->
+<section class="section" id="advanced" aria-labelledby="adv-h">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="adv-h">Advanced features</h2>
+      <p>Tools for moderators, event hosts and bot developers.</p>
+    </div>
+    <div class="td-grid">
+      <article><h3>Daylight saving aware</h3><p>The offset for your chosen date is calculated from your browser's timezone data, so clock changes are handled.</p></article>
+      <article><h3>Decode any code</h3><p>Paste a Unix timestamp or a full Discord code to see the date it represents, in any timezone.</p></article>
+      <article><h3>World clock</h3><p>Check what the moment looks like in six major timezones before you post.</p></article>
+      <article><h3>Message builder</h3><p>Write a full message with several formats at once and copy it, ready to paste.</p></article>
+      <article><h3>Seconds or milliseconds</h3><p>Values with 13 digits are treated as milliseconds, the way JavaScript and many APIs return them.</p></article>
+      <article><h3>Language preview</h3><p>See how the date style changes for readers who use another language or region.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="section section-alt" id="faq" aria-labelledby="faq-h">
+  <div class="container">
+    <div class="section-head center"><h2 id="faq-h">Discord timestamp FAQ</h2></div>
+    <div class="td-faq">
+      <details><summary>What is a Discord timestamp?</summary><p>A Discord timestamp is a code like &lt;t:1700000000:F&gt; that Discord replaces with a date and time. Every reader sees it converted to their own timezone and language.</p></details>
+      <details><summary>How do I make a Discord timestamp?</summary><p>Pick a date, time and timezone in the generator, copy the format you want and paste it into your Discord message.</p></details>
+      <details><summary>What are the Discord timestamp formats?</summary><p>There are seven: t short time, T long time, d short date, D long date, f short date and time, F long date and time, and R relative time such as “in 2 hours”.</p></details>
+      <details><summary>Why does everyone see a different time?</summary><p>Discord timestamps store a single moment in time as a Unix timestamp. Each reader's app converts that moment to their local timezone, which is what makes them useful for international communities.</p></details>
+      <details><summary>Does it handle daylight saving time?</summary><p>Yes. The generator uses the timezone rules built into your browser, so the correct offset is applied for the date you pick.</p></details>
+      <details><summary>Can I turn a Unix timestamp or existing code back into a date?</summary><p>Yes. Paste a Unix timestamp in seconds or milliseconds, or a full Discord code, into the Unix timestamp field and the date and time update.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="section" aria-labelledby="cta-h">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="cta-h">Make your timestamp</h2>
+      <p>Set the time at the top of the page and copy your code.</p>
+    </div>
+    <div class="td-cta">
+      <a class="btn btn-primary" href="#tool">Open the generator</a>
+      <a class="btn btn-ghost" href="/wa-link-generator">WhatsApp link generator</a>
+      <a class="btn btn-ghost" href="/">Browse all tools</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer component mounts here (js/footer.js) -->
+<footer id="site-footer"></footer>
+
+<script src="/js/header.js"></script>
+<script src="/js/footer.js"></script>
+<script src="/js/sidebar.js"></script>
+<script>
+(function () {
+  /*core*/
+  function parts(ms, tz) {
+    var o = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    return o;
+  }
+  function offset(ms, tz) {
+    var p = parts(ms, tz);
+    return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - Math.floor(ms / 1000) * 1000;
+  }
+  function fromWall(str, tz) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/.exec(str);
+    if (!m) return NaN;
+    var g = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)), o1 = offset(g, tz), t = g - o1, o2 = offset(t, tz);
+    if (o2 !== o1) t = g - o2;
+    return Math.floor(t / 1000);
+  }
+  function wall(ts, tz) {
+    var p = parts(ts * 1000, tz);
+    return p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute + ":" + p.second;
+  }
+  function relative(ts, now, loc) {
+    var d = ts - now, a = Math.abs(d), U = [["year", 31536000], ["month", 2592000], ["day", 86400], ["hour", 3600], ["minute", 60], ["second", 1]];
+    for (var i = 0; i < U.length; i++) if (a >= U[i][1] || i === U.length - 1) {
+      return new Intl.RelativeTimeFormat(loc, { numeric: "auto" }).format(Math.trunc(d / U[i][1]), U[i][0]);
+    }
+  }
+  /*endcore*/
+
+  var $ = function (id) { return document.getElementById(id); };
+  var FORMATS = [["t", "Short time"], ["T", "Long time"], ["d", "Short date"], ["D", "Long date"], ["f", "Short date/time"], ["F", "Long date/time"], ["R", "Relative"]];
+  var WORLD = [["Los Angeles", "America/Los_Angeles"], ["New York", "America/New_York"], ["London", "Europe/London"], ["Dubai", "Asia/Dubai"], ["Mumbai", "Asia/Kolkata"], ["Tokyo", "Asia/Tokyo"]];
+  var ts = Math.floor(Date.now() / 1000), tz, status = $("status"), timer;
+
+  function say(t) { status.textContent = t; clearTimeout(timer); timer = setTimeout(function () { status.textContent = ""; }, 2500); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function code(f) { return "<t:" + ts + ":" + f + ">"; }
+
+  function show(f, loc, zone) {
+    var t = ts * 1000, o = { timeZone: zone };
+    var D = Object.assign({ day: "numeric", month: "long", year: "numeric" }, o), T = Object.assign({ hour: "numeric", minute: "2-digit" }, o);
+    var fmt = function (x) { return new Intl.DateTimeFormat(loc, x).format(t); };
+    switch (f) {
+      case "t": return fmt(T);
+      case "T": return fmt(Object.assign({ second: "2-digit" }, T));
+      case "d": return fmt(Object.assign({ day: "2-digit", month: "2-digit", year: "numeric" }, o));
+      case "D": return fmt(D);
+      case "f": return fmt(Object.assign({}, D, { hour: "numeric", minute: "2-digit" }));
+      case "F": return fmt(Object.assign({}, D, { weekday: "long", hour: "numeric", minute: "2-digit" }));
+      default: return relative(ts, Math.floor(Date.now() / 1000), loc);
+    }
+  }
+
+  function render(skipUnix) {
+    var loc = $("loc").value;
+    $("out").innerHTML = FORMATS.map(function (f) {
+      return '<div class="td-row"><b>' + f[1] + '</b><span class="td-val" data-f="' + f[0] + '">' + esc(show(f[0], loc, tz)) + '</span><button type="button" class="td-btn" data-copy="' + f[0] + '" aria-label="Copy ' + f[1] + ' code">Copy</button><span class="td-code" style="grid-column:1">' + esc(code(f[0])) + "</span></div>";
+    }).join("");
+    if (!skipUnix) $("unix").value = ts;
+    $("dt").value = wall(ts, tz);
+    var o = offset(ts * 1000, tz) / 60000, sign = o < 0 ? "-" : "+", ao = Math.abs(o);
+    $("off").textContent = "UTC" + sign + String(Math.floor(ao / 60)).padStart(2, "0") + ":" + String(ao % 60).padStart(2, "0") + " on this date";
+    $("world").innerHTML = WORLD.map(function (w) {
+      return "<div><strong>" + w[0] + "</strong>" + esc(new Intl.DateTimeFormat(loc, { timeZone: w[1], weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(ts * 1000)) + "</div>";
+    }).join("");
+    tpl();
+  }
+
+  function tpl() {
+    var loc = $("loc").value, s = $("tpl").value;
+    $("tplPrev").innerHTML = esc(s).replace(/\{([tTdDfFR])\}/g, function (_, f) { return '<span class="td-chip">' + esc(show(f, loc, tz)) + "</span>"; });
+  }
+
+  function setTs(v) {
+    if (!isFinite(v) || Math.abs(v) > 8.64e12 / 1000) { $("err").textContent = "Enter a valid date or Unix timestamp."; return false; }
+    $("err").textContent = ""; ts = Math.floor(v); return true;
+  }
+
+  function copy(text, ok) {
+    var done = function () { say(ok); };
+    var fb = function () {
+      var t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { say("Copy failed. Select the text and copy it manually."); }
+      document.body.removeChild(t);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fb); else fb();
+  }
+
+  // Timezone list
+  var zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf("timeZone") : ["UTC", "America/New_York", "America/Los_Angeles", "Europe/London", "Europe/Paris", "Asia/Dubai", "Asia/Karachi", "Asia/Kolkata", "Asia/Tokyo", "Australia/Sydney"]).slice();
+  if (zones.indexOf("UTC") < 0) zones.unshift("UTC");
+  tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  if (zones.indexOf(tz) < 0) zones.unshift(tz);
+  $("tz").innerHTML = zones.map(function (z) { return '<option value="' + z + '">' + z.replace(/_/g, " ") + "</option>"; }).join("");
+  $("tz").value = tz;
+
+  $("dt").addEventListener("input", function () { var v = fromWall(this.value, tz); if (setTs(v)) render(false); });
+  $("tz").addEventListener("change", function () { tz = this.value; render(false); });
+  $("loc").addEventListener("change", function () { render(true); });
+  $("tpl").addEventListener("input", tpl);
+  $("unix").addEventListener("input", function () {
+    var s = this.value.trim(), m = /<t:(-?\d+)(?::[a-zA-Z])?>/.exec(s), n = m ? +m[1] : (/^-?\d+(\.\d+)?$/.test(s) ? +s : NaN);
+    if (isNaN(n)) { $("err").textContent = s ? "Enter a number like 1700000000 or a code like <t:1700000000:R>." : ""; return; }
+    if (Math.abs(n) >= 1e11) n = n / 1000;
+    if (setTs(n)) render(true);
+  });
+  $("unix").addEventListener("blur", function () { this.value = ts; });
+  document.querySelector(".td-quick").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-add]"); if (!b) return;
+    var add = +b.getAttribute("data-add");
+    if (setTs((add ? ts : Math.floor(Date.now() / 1000)) + add)) render(false);
+  });
+  $("out").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]"); if (b) copy(code(b.getAttribute("data-copy")), "Copied " + code(b.getAttribute("data-copy")));
+  });
+  $("copyUnix").addEventListener("click", function () { copy(String(ts), "Unix time copied."); });
+  $("copyAll").addEventListener("click", function () { copy(FORMATS.map(function (f) { return f[1] + ": " + code(f[0]); }).join("\n"), "All formats copied."); });
+  $("copyTpl").addEventListener("click", function () { copy($("tpl").value.replace(/\{([tTdDfFR])\}/g, function (_, f) { return code(f); }), "Message copied."); });
+
+  render(false);
+  setInterval(function () { // keep relative values fresh
+    var v = document.querySelector('[data-f="R"]'); if (v) v.textContent = show("R", $("loc").value, tz);
+    tpl();
+  }, 1000);
+})();
+</script>
+</body>
+</html>
