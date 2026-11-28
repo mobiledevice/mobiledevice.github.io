@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8148292690390336" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX1WML85WK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DX1WML85WK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Chat Viewer — Open, Search &amp; Analyze Exported Chats Online</title>
+<meta name="description" content="Free WhatsApp chat viewer. Open an exported chat (.txt or .zip) as real chat bubbles, search messages, filter by date or sender and see chat statistics. Private: runs in your browser.">
+<meta name="keywords" content="whatsapp chat viewer, whatsapp chat reader, open whatsapp chat txt, view exported whatsapp chat, whatsapp chat analyzer, whatsapp chat search, read whatsapp backup online">
+<meta name="author" content="Mobile Device Testing Suite">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mobiledevice.github.io/wa-chat-viewer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23128C4A%22/><text x=%2250%22 y=%2268%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22>%F0%9F%92%AC</text></svg>">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mobile Device Testing Suite">
+<meta property="og:title" content="WhatsApp Chat Viewer — Open and Search Exported Chats">
+<meta property="og:description" content="Read exported WhatsApp chats as bubbles, search, filter and view statistics. Everything stays in your browser.">
+<meta property="og:url" content="https://mobiledevice.github.io/wa-chat-viewer">
+<meta property="og:image" content="https://mobiledevice.github.io/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WhatsApp Chat Viewer — Open and Search Exported Chats">
+<meta name="twitter:description" content="Free, private viewer for exported WhatsApp chats with search, filters and stats.">
+<meta name="twitter:image" content="https://mobiledevice.github.io/images/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+
+<style>
+  :root { --wa: #128C4A; --wa-dim: #E3F7EC; }
+  .wv-hero { padding: 64px 0 72px; border-bottom: 1px dashed var(--border); }
+  .wv-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .wv-hero h1 { font-size: clamp(32px, 5vw, 52px); }
+  .wv-hero .lead { font-size: 18px; max-width: 46ch; }
+  .wv-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .wv-badges li { font-size: 13.5px; font-weight: 500; background: var(--wa-dim); color: #0B5A30; border-radius: 999px; padding: 4px 12px; }
+
+  .wv-drop { background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius); padding: 28px 22px; text-align: center; box-shadow: var(--shadow-md); transition: border-color .15s, background .15s; }
+  .wv-drop.over { border-color: var(--wa); background: var(--wa-dim); }
+  .wv-drop h2 { font-size: 22px; margin-bottom: 6px; }
+  .wv-drop p { font-size: 14.5px; }
+  .wv-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .wv-btn { font: inherit; font-weight: 600; font-size: 15px; border-radius: var(--radius-sm); padding: 11px 18px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+  .wv-btn:hover { border-color: var(--ink); }
+  .wv-btn-wa { background: var(--wa); border-color: var(--wa); color: #fff; }
+  .wv-btn-wa:hover { background: #0D6E3A; border-color: #0D6E3A; }
+  .wv-file:focus-visible + .wv-btn, .wv-btn:focus-visible, .wv-bar :focus-visible, .wv-drop textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .wv-drop-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 6px; }
+  .wv-drop details { text-align: left; margin-top: 12px; }
+  .wv-drop summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+  .wv-drop textarea { width: 100%; min-height: 90px; margin: 10px 0; font: 13px var(--font-mono); padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .wv-msg { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--wa); }
+  .wv-msg.err { color: #B42318; }
+
+  /* Viewer */
+  #viewer { padding: 40px 0 56px; border-bottom: 1px dashed var(--border); background: var(--surface-alt); }
+  .wv-bar { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .wv-bar input, .wv-bar select { width: 100%; font: inherit; font-size: 15px; padding: 10px 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+  .wv-bar label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+  .wv-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .wv-count { margin-left: auto; font-size: 14px; color: var(--muted); }
+  .wv-stats { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 14px; }
+  .wv-stats[hidden] { display: none; }
+  .wv-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .wv-stats h3 { font-size: 16px; margin-bottom: 10px; }
+  .wv-kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; margin: 0; }
+  .wv-kv dt { color: var(--muted); } .wv-kv dd { margin: 0; font-weight: 600; text-align: right; }
+  .wv-row { display: grid; grid-template-columns: 90px 1fr 44px; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 5px; }
+  .wv-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wv-track { background: var(--surface-sunken); height: 10px; border-radius: 5px; overflow: hidden; }
+  .wv-fill { display: block; height: 100%; background: var(--wa); }
+  .wv-hours { display: flex; align-items: flex-end; gap: 2px; height: 70px; }
+  .wv-hours i { flex: 1; background: var(--wa); border-radius: 2px 2px 0 0; min-height: 2px; }
+  .wv-hours-lbl { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  .wv-chat { --bg-c: #E7DDD3; --in: #fff; --out: #D9FDD3; --tx: #111; --mut: #667781; --sys: #FFF3C4;
+    background: var(--bg-c); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 72vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .wv-chat.dark { --bg-c: #0B141A; --in: #202C33; --out: #005C4B; --tx: #E9EDEF; --mut: #8696A0; --sys: #182229; }
+  .wv-day, .wv-sys { text-align: center; margin: 12px 0; }
+  .wv-day span, .wv-sys span { display: inline-block; background: var(--sys); color: var(--tx); font-size: 12.5px; padding: 4px 12px; border-radius: 8px; max-width: 92%; }
+  .wv-sys span { color: var(--mut); }
+  .wv-m { display: flex; margin: 3px 0; }
+  .wv-m.me { justify-content: flex-end; }
+  .wv-b { max-width: min(78%, 560px); background: var(--in); color: var(--tx); padding: 6px 10px 4px; border-radius: 10px 10px 10px 2px; box-shadow: 0 1px 1px rgba(0,0,0,.14); font-size: 15px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .wv-m.me .wv-b { background: var(--out); border-radius: 10px 10px 2px 10px; }
+  .wv-n { display: block; font-size: 13px; font-weight: 700; margin-bottom: 1px; }
+  .wv-t { display: block; text-align: right; font-size: 11px; color: var(--mut); margin-top: 2px; }
+  .wv-chat a { color: #027EB5; word-break: break-all; }
+  .wv-chat.dark a { color: #53BDEB; }
+  .wv-chat mark { background: #FFE066; color: #111; border-radius: 2px; }
+  .wv-media { font-style: italic; color: var(--mut); }
+  .wv-more { text-align: center; margin: 14px 0 4px; }
+  .wv-empty { text-align: center; padding: 40px 10px; color: var(--mut); }
+
+  .wv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .wv-split figure { margin: 0; background: var(--wa-dim); border-radius: var(--radius); padding: 24px; }
+  .wv-split figcaption { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+  .wv-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .wv-steps li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; counter-increment: s; }
+  .wv-steps li::before { content: counter(s); display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--wa); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .wv-steps h3 { font-size: 19px; }
+  .wv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+  .wv-grid article { border-left: 3px solid var(--wa); padding: 4px 0 4px 16px; }
+  .wv-grid h3 { font-size: 18px; }
+  .wv-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .wv-table th, .wv-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-soft); }
+  .wv-table th { font-family: var(--font-display); }
+  .wv-tablewrap { overflow-x: auto; }
+  .wv-faq { max-width: 780px; margin: 0 auto; }
+  .wv-faq details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; padding: 0 18px; }
+  .wv-faq summary { cursor: pointer; font-weight: 600; padding: 16px 0; font-family: var(--font-display); font-size: 17px; }
+  .wv-faq details[open] summary { border-bottom: 1px solid var(--border-soft); margin-bottom: 12px; }
+  .wv-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+  @media (max-width: 860px) {
+    .wv-hero { padding: 40px 0 48px; }
+    .wv-hero-grid, .wv-split { grid-template-columns: 1fr; gap: 32px; }
+    .wv-split .wv-img { order: -1; }
+    .wv-bar { grid-template-columns: 1fr 1fr; }
+    .wv-bar .wv-q { grid-column: 1 / -1; }
+    .wv-b { max-width: 88%; }
+  }
+  @media (max-width: 480px) { .wv-count { margin-left: 0; width: 100%; } .wv-chat { padding: 10px; max-height: 68vh; } }
+  @media print {
+    body > *:not(main), main > section:not(#viewer), .wv-bar, .wv-tools, .wv-stats, .wv-more { display: none !important; }
+    #viewer { background: none; padding: 0; } .wv-chat { max-height: none; overflow: visible; border: 0; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "WhatsApp Chat Viewer",
+  "url": "https://mobiledevice.github.io/wa-chat-viewer",
+  "description": "Open exported WhatsApp chats (.txt or .zip) as chat bubbles, search messages, filter by sender and date, and view chat statistics. Runs entirely in the browser.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "featureList": ["Chat bubble view", "Full-text search with highlighting", "Filter by sender, date and media or links", "Chat statistics", "Dark theme", "Print or save as PDF", "Android and iPhone export support"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Mobile Device Testing Suite", "url": "https://mobiledevice.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mobiledevice.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "WhatsApp Chat Viewer", "item": "https://mobiledevice.github.io/wa-chat-viewer" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to view an exported WhatsApp chat online",
+  "totalTime": "PT2M",
+  "step": [
+    { "@type": "HowToStep", "name": "Export the chat", "text": "In WhatsApp open the chat, tap the menu or contact name, choose Export chat and select Without media." },
+    { "@type": "HowToStep", "name": "Open the file", "text": "Drop the exported .txt or .zip file onto the viewer, or choose it with the file picker." },
+    { "@type": "HowToStep", "name": "Read, search and filter", "text": "Browse the conversation as bubbles, search for words, filter by sender or date and open the statistics panel." }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I open a WhatsApp chat export?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Export the chat from WhatsApp using Export chat, then drop the resulting .txt or .zip file onto this viewer. The conversation is shown as chat bubbles you can search and filter." } },
+    { "@type": "Question", "name": "Is my chat uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The file is read and processed in your browser. Your messages are never uploaded, stored or shared." } },
+    { "@type": "Question", "name": "Which file types are supported?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Text exports (.txt) and zipped exports (.zip) from both Android and iPhone. If you export with media, the viewer reads the chat text file inside the zip." } },
+    { "@type": "Question", "name": "Why are dates or messages shown incorrectly?",
+      "acceptedAnswer": { "@type": "Answer", "text": "WhatsApp writes dates in your phone's regional format. The viewer detects day-first and month-first formats automatically, but heavily edited files may not parse fully." } },
+    { "@type": "Question", "name": "Can I see photos and voice notes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The viewer shows text and marks where media was shared. Media files themselves are not displayed." } },
+    { "@type": "Question", "name": "Can I save or print the chat?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the Print button and choose Save as PDF. Only the messages that match your current search and filters are printed." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Header component mounts here (js/header.js) -->
+<header id="site-header"></header>
+
+<main>
+<!-- 1. Hero + loader -->
+<section class="wv-hero" aria-labelledby="h1">
+  <div class="container wv-hero-grid">
+    <div>
+      <span class="eyebrow">Free tool</span>
+      <h1 id="h1">WhatsApp Chat Viewer</h1>
+      <p class="lead">Open an exported WhatsApp chat and read it like it is on your phone. Search every message, filter by person or date, and see who talks the most.</p>
+      <ul class="wv-badges"><li>Private: stays in your browser</li><li>Android and iPhone</li><li>.txt and .zip</li></ul>
+    </div>
+    <div class="wv-drop" id="drop">
+      <h2>Open a chat export</h2>
+      <p>Drag the file here or choose it from your device.</p>
+      <div class="wv-drop-actions">
+        <input class="wv-file" type="file" id="file" accept=".txt,.zip,text/plain,application/zip">
+        <label class="wv-btn wv-btn-wa" for="file">Choose file</label>
+        <button type="button" class="wv-btn" id="demo">Try a demo chat</button>
+      </div>
+      <details>
+        <summary>Or paste chat text</summary>
+        <textarea id="paste" aria-label="Paste exported chat text" placeholder="12/03/2025, 09:41 - Sara: Hello!"></textarea>
+        <button type="button" class="wv-btn" id="pasteGo">Open pasted text</button>
+      </details>
+      <p class="wv-msg" id="msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Viewer app -->
+<section id="viewer" hidden aria-label="Chat viewer">
+  <div class="container">
+    <div class="wv-bar">
+      <div class="wv-q"><label for="q">Search messages</label><input id="q" type="search" placeholder="Search words, names or links"></div>
+      <div><label for="who">Sender</label><select id="who"></select></div>
+      <div><label for="type">Show</label><select id="type"><option value="">All messages</option><option value="media">Media only</option><option value="links">Links only</option></select></div>
+      <div><label for="from">From</label><input id="from" type="date"></div>
+      <div><label for="to">To</label><input id="to" type="date"></div>
+    </div>
+    <div class="wv-tools">
+      <div><label for="me" style="display:inline;font-size:13px;font-weight:600">I am </label><select id="me" style="padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit"></select></div>
+      <button type="button" class="wv-btn" id="statsBtn" aria-expanded="false" aria-controls="stats">Statistics</button>
+      <button type="button" class="wv-btn" id="theme" aria-pressed="false">Dark chat</button>
+      <button type="button" class="wv-btn" id="print">Print / PDF</button>
+      <button type="button" class="wv-btn" id="reset">Close chat</button>
+      <span class="wv-count" id="count" role="status" aria-live="polite"></span>
+    </div>
+    <div class="wv-stats" id="stats" hidden></div>
+    <div class="wv-chat" id="chat" tabindex="0" aria-label="Chat messages"></div>
+  </div>
+</section>
+
+<!-- 2. How to export -->
+<section class="section" id="how-to-export" aria-labelledby="how-h">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="how-h">How to export and open a WhatsApp chat</h2>
+      <p>WhatsApp has no web history viewer, so you export the chat first and open the file here.</p>
+    </div>
+    <ol class="wv-steps">
+      <li><h3>Export from WhatsApp</h3><p><strong>Android:</strong> open the chat, tap ⋮, then More, Export chat. <strong>iPhone:</strong> open the chat, tap the contact name, then Export Chat. Choose <em>Without media</em> for a small file.</p></li>
+      <li><h3>Send the file to yourself</h3><p>Save it to Files, Drive or email it to yourself so you can reach it from the device you are using now.</p></li>
+      <li><h3>Open it here</h3><p>Drop the .txt or .zip file on the viewer. The chat appears instantly, ready to search and filter.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. Text + image -->
+<section class="section section-alt" id="what-is" aria-labelledby="what-h">
+  <div class="container wv-split">
+    <div>
+      <h2 id="what-h">Read exported chats the way they looked on your phone</h2>
+      <p>An exported WhatsApp chat is a plain text file: thousands of lines with dates, names and messages run together. It is hard to read and almost impossible to search by person.</p>
+      <p>This viewer turns that file back into a conversation. Your messages sit on the right, theirs on the left, grouped by day, with links clickable and shared media marked where it appeared.</p>
+      <p>It is useful for finding an old address or receipt, keeping a record of an agreement, reviewing a group chat, or checking a backup before you switch phones.</p>
+    </div>
+    <figure class="wv-img">
+      <svg viewBox="0 0 400 300" role="img" aria-labelledby="f-t f-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="f-t">Plain text chat export becoming chat bubbles</title>
+        <desc id="f-d">On the left a block of raw text lines from an exported chat, an arrow, and on the right a phone with green and white chat bubbles.</desc>
+        <rect x="8" y="40" width="150" height="220" rx="10" fill="#fff" stroke="#D7DCE1"/>
+        <g font-family="JetBrains Mono, monospace" font-size="7.5" fill="#33393F">
+          <text x="18" y="62">12/03, 09:41 - Sara: Hi!</text><text x="18" y="80">12/03, 09:42 - Ali: Hello</text>
+          <text x="18" y="98">12/03, 09:44 - Sara: Lunch?</text><text x="18" y="116">12/03, 09:45 - Ali: Sure</text>
+          <text x="18" y="134">12/03, 09:45 - Ali: 1pm?</text><text x="18" y="152">12/03, 09:50 - Sara: Yes</text>
+          <text x="18" y="170">12/03, 10:02 - Sara: &lt;Media</text><text x="18" y="188">omitted&gt;</text>
+          <text x="18" y="206">12/03, 10:10 - Ali: Nice!</text><text x="18" y="224">12/03, 10:11 - Sara: See you</text>
+        </g>
+        <path d="M168 150 H208" stroke="#128C4A" stroke-width="3" stroke-linecap="round"/><path d="M198 140 L210 150 L198 160" fill="none" stroke="#128C4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="222" y="14" width="170" height="272" rx="24" fill="#1B1F23"/>
+        <rect x="231" y="28" width="152" height="244" rx="14" fill="#E7DDD3"/>
+        <rect x="231" y="28" width="152" height="32" rx="14" fill="#128C4A"/><rect x="231" y="46" width="152" height="14" fill="#128C4A"/>
+        <rect x="241" y="74" width="70" height="24" rx="8" fill="#fff"/><rect x="301" y="106" width="72" height="24" rx="8" fill="#D9FDD3"/>
+        <rect x="241" y="138" width="86" height="24" rx="8" fill="#fff"/><rect x="311" y="170" width="62" height="24" rx="8" fill="#D9FDD3"/>
+        <rect x="241" y="202" width="64" height="34" rx="8" fill="#fff"/><rect x="249" y="212" width="48" height="5" rx="2" fill="#C9D1D9"/><rect x="249" y="222" width="30" height="5" rx="2" fill="#C9D1D9"/>
+      </svg>
+      <figcaption>A raw export becomes a readable, searchable conversation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. Features -->
+<section class="section" id="features" aria-labelledby="feat-h">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="feat-h">Features built for long chats</h2>
+      <p>Everything you need to find one message in thousands.</p>
+    </div>
+    <div class="wv-grid">
+      <article><h3>Search with highlighting</h3><p>Matches are highlighted in yellow and counted, so you can scan results quickly.</p></article>
+      <article><h3>Filter by sender and date</h3><p>Show one person, a date range, only shared media, or only links.</p></article>
+      <article><h3>Chat statistics</h3><p>See messages per person, busiest hours, date range and the most used words.</p></article>
+      <article><h3>Automatic date formats</h3><p>Detects day-first and month-first dates, 12 and 24 hour clocks, and both Android and iPhone styles.</p></article>
+      <article><h3>Light and dark chat</h3><p>Switch to a dark theme for comfortable reading at night.</p></article>
+      <article><h3>Print or save as PDF</h3><p>Print exactly what the current search and filters show.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Privacy -->
+<section class="section section-alt" id="privacy" aria-labelledby="priv-h">
+  <div class="container wv-split">
+    <div>
+      <h2 id="priv-h">Your messages never leave your device</h2>
+      <p>Chats are personal, so this tool is built without a server step. The file is read by your browser, parsed in memory and shown on the page.</p>
+      <p>Nothing is uploaded, saved or logged. Close the chat or the tab and the data is gone. You can even disconnect from the internet after the page loads and it keeps working, apart from the .zip reader, which needs one small script when you first open a zip.</p>
+    </div>
+    <div>
+      <h3>What the viewer does not do</h3>
+      <ul>
+        <li>It does not connect to your WhatsApp account.</li>
+        <li>It does not read your phone's chat database.</li>
+        <li>It does not send messages or modify the original file.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Formats -->
+<section class="section" id="formats" aria-labelledby="fmt-h">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="fmt-h">Supported export formats</h2>
+      <p>The viewer recognises the common line styles WhatsApp produces.</p>
+    </div>
+    <div class="wv-tablewrap">
+      <table class="wv-table">
+        <thead><tr><th scope="col">Source</th><th scope="col">Example line</th><th scope="col">Supported</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Android, 24 hour</th><td class="mono">31/12/2025, 21:41 - Sara: Hello</td><td>Yes</td></tr>
+          <tr><th scope="row">Android, 12 hour</th><td class="mono">12/31/25, 9:41 PM - Sara: Hello</td><td>Yes</td></tr>
+          <tr><th scope="row">iPhone</th><td class="mono">[31/12/2025, 21:41:05] Sara: Hello</td><td>Yes</td></tr>
+          <tr><th scope="row">Zipped export</th><td class="mono">WhatsApp Chat - Sara.zip</td><td>Yes, text file inside is read</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="section section-alt" id="faq" aria-labelledby="faq-h">
+  <div class="container">
+    <div class="section-head center"><h2 id="faq-h">WhatsApp chat viewer FAQ</h2></div>
+    <div class="wv-faq">
+      <details><summary>How do I open a WhatsApp chat export?</summary><p>Export the chat from WhatsApp using Export chat, then drop the resulting .txt or .zip file onto this viewer. The conversation is shown as chat bubbles you can search and filter.</p></details>
+      <details><summary>Is my chat uploaded to a server?</summary><p>No. The file is read and processed in your browser. Your messages are never uploaded, stored or shared.</p></details>
+      <details><summary>Which file types are supported?</summary><p>Text exports (.txt) and zipped exports (.zip) from both Android and iPhone. If you export with media, the viewer reads the chat text file inside the zip.</p></details>
+      <details><summary>Why are dates or messages shown incorrectly?</summary><p>WhatsApp writes dates in your phone's regional format. The viewer detects day-first and month-first formats automatically, but heavily edited files may not parse fully.</p></details>
+      <details><summary>Can I see photos and voice notes?</summary><p>The viewer shows text and marks where media was shared. Media files themselves are not displayed.</p></details>
+      <details><summary>Can I save or print the chat?</summary><p>Yes. Use the Print button and choose Save as PDF. Only the messages that match your current search and filters are printed.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="section" aria-labelledby="cta-h">
+  <div class="container">
+    <div class="section-head center">
+      <h2 id="cta-h">Open your chat now</h2>
+      <p>Pick your exported file, or try the demo to see how it works.</p>
+    </div>
+    <div class="wv-cta">
+      <a class="btn btn-primary" href="#drop">Open a chat export</a>
+      <a class="btn btn-ghost" href="/wa-link-generator">WhatsApp link generator</a>
+      <a class="btn btn-ghost" href="/">Browse all tools</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer component mounts here (js/footer.js) -->
+<footer id="site-footer"></footer>
+
+<script src="/js/header.js"></script>
+<script src="/js/footer.js"></script>
+<script src="/js/sidebar.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var M = [], shown = 0, PAGE = 400, list = [], dayFirst = true;
+  var els = { q: $("q"), who: $("who"), type: $("type"), from: $("from"), to: $("to"), me: $("me"), chat: $("chat"), count: $("count"), stats: $("stats"), msg: $("msg") };
+  var LINE = /^[\u200e\u200f\u202a-\u202f]*\[?(\d{1,4}[\/.\-]\d{1,2}[\/.\-]\d{1,4}),?\s+(\d{1,2}[:.]\d{2}(?::\d{2})?)\s?([AaPp]\.?[Mm]\.?)?\]?\s*(?:[-\u2013]\s)?([\s\S]*)$/;
+  var MEDIA = /<Media omitted>|<attached:|\b(image|video|audio|sticker|GIF|document) omitted|\(file attached\)|^\u200e?(IMG|VID|PTT|AUD|DOC|STK)-\S+/i;
+  var URLRE = /(https?:\/\/[^\s<]+)/g;
+  var STOP = new Set("the and for that this with you your have are was but not what all can just from they will would there their about get got him her she his had has been were out one like its how when then than them very also into over only some more here too now yeah okay haan hai kya aur nahi hain".split(" "));
+  var COLORS = ["#B3261E", "#0B6BCB", "#7B1FA2", "#B45309", "#00796B", "#AD1457", "#3949AB", "#5D4037"];
+
+  function say(t, bad) { els.msg.textContent = t; els.msg.className = "wv-msg" + (bad ? " err" : ""); }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function parse(text) {
+    var raw = [], cur = null;
+    text.replace(/\r/g, "").split("\n").forEach(function (ln) {
+      var m = LINE.exec(ln);
+      if (m) { cur = { d: m[1], t: m[2], ap: m[3], body: m[4] }; raw.push(cur); }
+      else if (cur) { cur.body += "\n" + ln; }
+    });
+    if (raw.length < 1) return [];
+    var df = null;
+    raw.slice(0, 3000).forEach(function (r) {
+      var p = r.d.split(/[\/.\-]/);
+      if (p[0].length === 4) return;
+      if (+p[0] > 12) df = true; else if (+p[1] > 12 && df === null) df = false;
+    });
+    dayFirst = df !== false;
+    return raw.map(function (r) {
+      var p = r.d.split(/[\/.\-]/).map(Number), y, mo, d;
+      if (String(r.d).split(/[\/.\-]/)[0].length === 4) { y = p[0]; mo = p[1]; d = p[2]; }
+      else { y = p[2]; if (dayFirst) { d = p[0]; mo = p[1]; } else { mo = p[0]; d = p[1]; } }
+      if (y < 100) y += 2000;
+      var t = r.t.split(/[:.]/).map(Number), h = t[0];
+      if (r.ap) { var pm = /p/i.test(r.ap); if (pm && h < 12) h += 12; if (!pm && h === 12) h = 0; }
+      var body = r.body.replace(/[\u200e\u200f]/g, ""), i = body.indexOf(": "), s = null, tx = body;
+      if (i > 0 && i < 60) { s = body.slice(0, i); tx = body.slice(i + 2); }
+      return { d: new Date(y, mo - 1, d, h, t[1], t[2] || 0), s: s, t: tx, media: MEDIA.test(tx), link: /https?:\/\//.test(tx) };
+    }).filter(function (m) { return !isNaN(m.d); });
+  }
+
+  function load(text, name) {
+    var r = parse(text);
+    if (!r.length) { say("No messages found. Check that this is a WhatsApp chat export (.txt).", true); return; }
+    M = r;
+    var names = [], seen = {};
+    M.forEach(function (m) { if (m.s && !seen[m.s]) { seen[m.s] = 1; names.push(m.s); } });
+    els.who.innerHTML = '<option value="">Everyone</option>' + names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join("");
+    els.me.innerHTML = names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join("");
+    els.q.value = ""; els.type.value = ""; els.from.value = ""; els.to.value = "";
+    $("viewer").hidden = false;
+    say("Loaded " + M.length.toLocaleString() + " messages" + (name ? " from " + name : "") + ".");
+    stats(); apply();
+    $("viewer").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function apply() {
+    var q = els.q.value.trim().toLowerCase(), w = els.who.value, t = els.type.value;
+    var f = els.from.value ? new Date(els.from.value + "T00:00:00") : null, to = els.to.value ? new Date(els.to.value + "T23:59:59") : null;
+    list = M.filter(function (m) {
+      if (w && m.s !== w) return false;
+      if (t === "media" && !m.media) return false;
+      if (t === "links" && !m.link) return false;
+      if (f && m.d < f) return false;
+      if (to && m.d > to) return false;
+      if (q && (m.t + " " + (m.s || "")).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    shown = 0; els.chat.innerHTML = ""; more();
+    els.count.textContent = list.length.toLocaleString() + " of " + M.length.toLocaleString() + " messages";
+  }
+
+  function fmt(text, q) {
+    var hl = q ? new RegExp("(" + reEsc(esc(q)) + ")", "gi") : null;
+    return text.split(URLRE).map(function (p, i) {
+      if (i % 2) { var u = p.replace(/[).,!?]+$/, ""), tail = p.slice(u.length); return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(u) + "</a>" + esc(tail); }
+      var e = esc(p); return hl ? e.replace(hl, "<mark>$1</mark>") : e;
+    }).join("");
+  }
+
+  function more() {
+    var q = els.q.value.trim(), me = els.me.value, html = "", last = els.chat.dataset.day || "", end = Math.min(list.length, shown + PAGE);
+    if (!shown) last = "";
+    var old = els.chat.querySelector(".wv-more"); if (old) old.remove();
+    for (var i = shown; i < end; i++) {
+      var m = list[i], day = m.d.toDateString();
+      if (day !== last) { html += '<div class="wv-day"><span>' + m.d.toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" }) + "</span></div>"; last = day; }
+      if (!m.s) { html += '<div class="wv-sys"><span>' + fmt(m.t, q) + "</span></div>"; continue; }
+      var col = COLORS[Math.abs(hash(m.s)) % COLORS.length], tm = m.d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      var body = m.media && !/https?:/.test(m.t) ? '<span class="wv-media">📎 ' + esc(m.t.replace(/^\u200e/, "")) + "</span>" : fmt(m.t, q);
+      html += '<div class="wv-m' + (m.s === me ? " me" : "") + '"><div class="wv-b">' + (m.s === me ? "" : '<span class="wv-n" style="color:' + col + '">' + esc(m.s) + "</span>") + body + '<span class="wv-t">' + tm + "</span></div></div>";
+    }
+    els.chat.dataset.day = last; shown = end;
+    if (!list.length) html = '<p class="wv-empty">No messages match your filters.</p>';
+    if (shown < list.length) html += '<div class="wv-more"><button type="button" class="wv-btn" id="moreBtn">Show more (' + (list.length - shown).toLocaleString() + " left)</button></div>";
+    els.chat.insertAdjacentHTML("beforeend", html);
+    var b = $("moreBtn"); if (b) b.onclick = more;
+  }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+
+  function stats() {
+    var by = {}, hrs = new Array(24).fill(0), words = {}, media = 0, links = 0, n = 0;
+    M.forEach(function (m) {
+      if (!m.s) return; n++; by[m.s] = (by[m.s] || 0) + 1; hrs[m.d.getHours()]++;
+      if (m.media) media++; if (m.link) links++;
+      if (!m.media) (m.t.toLowerCase().match(/[\p{L}']{4,}/gu) || []).forEach(function (w) { if (!STOP.has(w)) words[w] = (words[w] || 0) + 1; });
+    });
+    var people = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), top = by[people[0]] || 1;
+    var tw = Object.keys(words).sort(function (a, b) { return words[b] - words[a]; }).slice(0, 8), mw = words[tw[0]] || 1, mh = Math.max.apply(null, hrs) || 1;
+    var first = M[0].d, lastD = M[M.length - 1].d, days = Math.max(1, Math.round((lastD - first) / 864e5) + 1);
+    var D = function (d) { return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); };
+    var bar = function (l, v, mx) { return '<div class="wv-row"><span title="' + esc(l) + '">' + esc(l) + '</span><span class="wv-track"><span class="wv-fill" style="width:' + Math.round(v / mx * 100) + '%"></span></span><span>' + v.toLocaleString() + "</span></div>"; };
+    els.stats.innerHTML = '<div class="wv-stat-grid"><div><h3>Overview</h3><dl class="wv-kv"><dt>Messages</dt><dd>' + n.toLocaleString() + "</dd><dt>People</dt><dd>" + people.length + "</dd><dt>From</dt><dd>" + D(first) + "</dd><dt>To</dt><dd>" + D(lastD) + "</dd><dt>Per day</dt><dd>" + (n / days).toFixed(1) + "</dd><dt>Media</dt><dd>" + media + "</dd><dt>Links</dt><dd>" + links + "</dd></dl></div>" +
+      "<div><h3>Messages per person</h3>" + people.slice(0, 8).map(function (p) { return bar(p, by[p], top); }).join("") + "</div>" +
+      "<div><h3>Most used words</h3>" + (tw.length ? tw.map(function (w) { return bar(w, words[w], mw); }).join("") : "<p>Not enough text.</p>") + "</div>" +
+      '<div><h3>Activity by hour</h3><div class="wv-hours" role="img" aria-label="Messages by hour of day">' + hrs.map(function (v, h) { return '<i style="height:' + Math.round(v / mh * 100) + '%" title="' + h + ':00 — ' + v + '"></i>'; }).join("") + '</div><div class="wv-hours-lbl"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div></div></div>';
+  }
+
+  function readFile(f) {
+    if (!f) return;
+    say("Reading " + f.name + "…");
+    if (/\.zip$/i.test(f.name) || f.type === "application/zip") {
+      loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", function () {
+        JSZip.loadAsync(f).then(function (z) {
+          var e = Object.keys(z.files).filter(function (n) { return /\.txt$/i.test(n); })[0];
+          if (!e) throw new Error("none");
+          return z.files[e].async("string");
+        }).then(function (t) { load(t, f.name); }, function () { say("No chat .txt file found inside this zip.", true); });
+      }, function () { say("Could not load the zip reader. Extract the .txt file and open that instead.", true); });
+    } else { f.text().then(function (t) { load(t, f.name); }, function () { say("Could not read this file.", true); }); }
+  }
+  function loadScript(src, ok, fail) {
+    if (window.JSZip) return ok();
+    var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+  }
+
+  var drop = $("drop");
+  $("file").addEventListener("change", function (e) { readFile(e.target.files[0]); e.target.value = ""; });
+  ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { readFile(e.dataTransfer.files[0]); });
+  $("pasteGo").addEventListener("click", function () { var t = $("paste").value; t.trim() ? load(t, "") : say("Paste some chat text first.", true); });
+  $("demo").addEventListener("click", function () {
+    load(["12/03/2025, 09:41 - Messages and calls are end-to-end encrypted. No one outside of this chat can read them.", "12/03/2025, 09:42 - Sara: Good morning! Did you see the new office photos?", "12/03/2025, 09:43 - Ali: Yes! Looks great 😍", "12/03/2025, 09:43 - Ali: Here is the booking page https://example.com/rooms", "12/03/2025, 09:45 - Sara: <Media omitted>", "12/03/2025, 09:46 - Sara: Lunch on Friday?", "Bring the laptop too.", "12/03/2025, 09:50 - Ali: Sounds good, 1 pm works", "13/03/2025, 18:05 - Sara: Thanks for yesterday!", "13/03/2025, 18:07 - Ali: Anytime. See you Friday"].join("\n"), "demo");
+  });
+
+  ["input", "change"].forEach(function (ev) { [els.who, els.type, els.from, els.to].forEach(function (el) { el.addEventListener(ev, apply); }); });
+  var tm; els.q.addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(apply, 200); });
+  els.me.addEventListener("change", apply);
+  $("statsBtn").addEventListener("click", function () { var h = els.stats.hidden = !els.stats.hidden; this.setAttribute("aria-expanded", String(!h)); });
+  $("theme").addEventListener("click", function () { var d = els.chat.classList.toggle("dark"); this.setAttribute("aria-pressed", String(d)); });
+  $("print").addEventListener("click", function () { window.print(); });
+  $("reset").addEventListener("click", function () { M = []; list = []; els.chat.innerHTML = ""; $("viewer").hidden = true; say(""); $("drop").scrollIntoView({ behavior: "smooth" }); });
+})();
+</script>
+</body>
+</html>
