@@ -1,49 +1,56 @@
-# llms.txt for Mobile Device Testing Tools
-# URL: https://mobiledevice.github.io
-# Description: Free browser-based diagnostic suite for testing smartphone hardware features
+# MobileDevice
 
-## Website Overview
-This is a client-side web application that provides 14+ hardware diagnostic tests for mobile devices. All tests run locally in the browser with no app installation, no account creation, and no cost.
+> MobileDevice is a browser-based utility and hardware diagnostics website for testing mobile device sensors, screens, audio, connectivity, and buying/troubleshooting guides.
 
-## Main Pages
-- [Homepage](https://mobiledevice.github.io/): Main entry point for all hardware tests.
+MobileDevice runs client-side diagnostics and web utilities at `https://mobiledevice.github.io/`, paired with practical guides for inspecting phones before buying, selling, or repairing them.
 
-## Diagnostic Tools
-- [Camera Test](https://mobiledevice.github.io/camera-test): Front and rear camera inspection.
-- [Microphone Test](https://mobiledevice.github.io/mic-test): Audio input and microphone check.
-- [Speaker Test](https://mobiledevice.github.io/speaker-test): Audio output and frequency response testing.
-- [Touch Screen Test](https://mobiledevice.github.io/swipe-test): Multi-touch and screen gesture calibration.
-- [Display & Dead Pixel Test](https://mobiledevice.github.io/display-test): Screen pattern, color, and pixel diagnostics.
-- [Vibration Motor Test](https://mobiledevice.github.io/vibration-test): Haptic motor response check.
-- [Motion Sensor Test](https://mobiledevice.github.io/sensor-test): Accelerometer and gyroscope diagnostic.
-- [Battery Health Check](https://mobiledevice.github.io/battery-test): Battery status and charge indicator.
-- [GPS & Location Test](https://mobiledevice.github.io/gps-test): Geolocation accuracy test.
-- [Bluetooth Test](https://mobiledevice.github.io/bluetooth-test): Web Bluetooth connectivity test.
-- [Network Speed Test](https://mobiledevice.github.io/network-speed-test): Connection speed diagnostic.
-- [Mobile Device Detector](https://mobiledevice.github.io/detector): User-agent and hardware feature detection.
+## Core Hardware Diagnostics
 
-## Key Features
-- **Zero Setup**: No app installation required - https://mobiledevice.github.io/
-- **Privacy-First**: Tests run locally, data never leaves your device - https://mobiledevice.github.io/
-- **Free**: No tiers, trials, or paywalls - https://mobiledevice.github.io/
-- **Cross-Platform**: Works on any modern mobile browser - https://mobiledevice.github.io/
+- [Home](https://mobiledevice.github.io/): Main hub for mobile hardware testing and browser utilities.
+- [Device Detector](https://mobiledevice.github.io/detector): Detect device properties and environment details in the browser.
+- [Screen Resolution Test](https://mobiledevice.github.io/screen-resolution): Inspect viewport size, resolution, and display metrics.
+- [Display Test](https://mobiledevice.github.io/display-test): Check screen rendering, dead pixels, and color output.
+- [Touchscreen Issues Browser Tests](https://mobiledevice.github.io/touchscreen-issues-browser-tests): Browser tests for touch responsiveness and input issues.
+- [Swipe Test](https://mobiledevice.github.io/swipe-test): Test touch drag and swipe tracking across the screen.
+- [Battery Test](https://mobiledevice.github.io/battery-test): Check battery status and browser-exposed power diagnostics.
+- [Camera Test](https://mobiledevice.github.io/camera-test): Test camera feed access and video capture in the browser.
+- [Mic Test](https://mobiledevice.github.io/mic-test): Verify microphone input levels and recording readiness.
+- [Speaker Test](https://mobiledevice.github.io/speaker-test): Test audio playback and speaker output.
+- [Vibration Test](https://mobiledevice.github.io/vibration-test): Trigger and verify device haptic/vibration support.
+- [Sensor Test](https://mobiledevice.github.io/sensor-test): Inspect motion, orientation, and device sensor readings.
+- [Bluetooth Test](https://mobiledevice.github.io/bluetooth-test): Check Web Bluetooth availability and connection diagnostics.
+- [GPS Test](https://mobiledevice.github.io/gps-test): Test geolocation and coordinate accuracy in the browser.
+- [Network Speed Test](https://mobiledevice.github.io/network-speed-test): Measure connection throughput and network responsiveness.
 
-## Common Use Cases
-- Pre-purchase phone inspection: https://mobiledevice.github.io/
-- Post-repair verification: https://mobiledevice.github.io/
-- Warranty claim documentation: https://mobiledevice.github.io/
-- New device out-of-box testing: https://mobiledevice.github.io/
-- Hardware vs. software troubleshooting: https://mobiledevice.github.io/
+## Messaging & Utility Tools
 
-## API Information
-This is a client-side web application that uses browser APIs:
-- MediaDevices API (camera/microphone)
-- Web Audio API (speaker tests)
-- Touch Events API (screen tests)
-- Generic Sensor API (motion sensors)
-- Battery Status API
-- Geolocation API
-- Web Bluetooth API
-- Network Information API
+- [WhatsApp Link Generator](https://mobiledevice.github.io/wa-link-generator): Generate pre-filled WhatsApp chat links.
+- [WhatsApp Chat Viewer](https://mobiledevice.github.io/wa-chat-viewer): View and inspect exported WhatsApp chat logs locally.
+- [Timestamp Generator](https://mobiledevice.github.io/timestamp-generator): Generate Unix and formatted timestamps.
 
-All tests are available at: https://mobiledevice.github.io/
+## Guides & Blog
+
+- [Blog](https://mobiledevice.github.io/blog): Index of mobile testing guides, comparisons, and troubleshooting articles.
+- [Battery Health Check: Phone Dying Fast](https://mobiledevice.github.io/battery-health-check-phone-dying-fast): Diagnose rapid battery drain and health issues.
+- [Browser Diagnostics vs. Repair Shops](https://mobiledevice.github.io/browser-diagnostics-vs-repair-shops): Compare self-serve browser checks with bench repairs.
+- [Check If Phone Camera Is Working](https://mobiledevice.github.io/check-phone-camera-working): Step-by-step camera verification guide.
+- [Hardware Tests Before Buying a Used Phone](https://mobiledevice.github.io/hardware-tests-before-buying-used-phone): Pre-purchase inspection checklist for second-hand devices.
+- [Hidden Phone Sensors to Test](https://mobiledevice.github.io/hidden-phone-sensors-to-test): Lesser-known sensors worth validating on a smartphone.
+- [iPhone vs. Android Hardware Tests](https://mobiledevice.github.io/iphone-vs-android-hardware-tests): Platform differences when running browser and OS checks.
+- [Phone Hardware Failures After Drops](https://mobiledevice.github.io/phone-hardware-failures-after-drops): Common post-drop faults and how to spot them.
+- [Refurbished Smartphone Checklist](https://mobiledevice.github.io/refurbished-smartphone-checklist): Verification steps for refurbished phones.
+- [Test Microphone Before Selling a Phone](https://mobiledevice.github.io/test-microphone-before-selling-phone): Pre-sale audio and mic check workflow.
+
+## Site Info & Policies
+
+- [About](https://mobiledevice.github.io/about): Background on MobileDevice.
+- [Contact](https://mobiledevice.github.io/contact): Contact details and support links.
+- [Privacy Policy](https://mobiledevice.github.io/privacy): Privacy and local-processing disclosures.
+- [Cookies Policy](https://mobiledevice.github.io/cookies): Cookie usage details.
+- [Terms of Service](https://mobiledevice.github.io/terms): Terms governing site use.
+
+## Optional
+
+- [Sitemap](https://mobiledevice.github.io/sitemap.xml): XML sitemap of indexed HTML pages.
+- [Ads.txt](https://mobiledevice.github.io/ads.txt): Authorized digital sellers declaration.
+- [GitHub Repository](https://github.com/mobiledevice/mobiledevice.github.io): Source files and GitHub Pages workflow.
