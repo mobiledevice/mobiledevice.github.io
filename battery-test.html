@@ -1285,6 +1285,94 @@
             </div>
         </section>
 
+        <section class="section section-alt" id="battery-telemetry">
+  <div class="container">
+    <div class="section-head reveal is-visible">
+      <span class="eyebrow">live telemetry</span>
+      <h2>Discharge &amp; Degradation Curve</h2>
+      <p>Animate discharge progress or scrub cycles, C-rate, age, and temperature to inspect IR sag, cutoff shift, and capacity fade.</p>
+    </div>
+
+    <div class="telemetry-card reveal is-visible" id="batteryTelemetryCard">
+      <div class="telemetry-top">
+        <div class="telemetry-legend" role="list" aria-label="Chart legend">
+          <span class="legend-item" role="listitem"><i class="lg-line lg-current"></i> Current State</span>
+          <span class="legend-item" role="listitem"><i class="lg-line lg-baseline"></i> Fresh Baseline</span>
+          <span class="legend-item" role="listitem"><i class="lg-swatch lg-fade"></i> Capacity Fade</span>
+          <span class="legend-item" role="listitem"><i class="lg-line lg-cutoff"></i> Cutoff Voltage</span>
+        </div>
+        <button type="button" class="telemetry-pause-btn" id="telemetryToggleBtn" aria-pressed="false">
+          <span class="mono" id="telemetryToggleIcon">❚❚</span>
+          <span id="telemetryToggleLabel">Pause</span>
+        </button>
+      </div>
+
+      <div class="telemetry-chart-wrap">
+        <div class="telemetry-y-title mono">Terminal Voltage (V)</div>
+        <canvas id="batteryCurveCanvas" aria-label="Animated battery discharge curve"></canvas>
+        <div class="telemetry-tooltip mono" id="telemetryTooltip" hidden></div>
+      </div>
+
+      <div class="telemetry-kpis">
+        <div class="telemetry-kpi">
+          <span class="telemetry-kpi-label">Cell Voltage</span>
+          <strong class="telemetry-kpi-value mono" id="kpiVoltage">3.52 V</strong>
+        </div>
+        <div class="telemetry-kpi">
+          <span class="telemetry-kpi-label">Health (SOH)</span>
+          <strong class="telemetry-kpi-value mono" id="kpiSoh">88.6%</strong>
+        </div>
+        <div class="telemetry-kpi">
+          <span class="telemetry-kpi-label">Energy Output</span>
+          <strong class="telemetry-kpi-value mono" id="kpiEnergy">6.57 Wh</strong>
+        </div>
+      </div>
+
+      <div class="telemetry-controls">
+        <div class="telemetry-control telemetry-control--full">
+          <div class="telemetry-control-head">
+            <label for="sliderDischarge">Discharge Progress</label>
+            <span class="mono" id="valDischarge">62%</span>
+          </div>
+          <input type="range" id="sliderDischarge" min="0" max="100" step="1" value="62" />
+        </div>
+
+        <div class="telemetry-control">
+          <div class="telemetry-control-head">
+            <label for="sliderCycles">Cycle Count</label>
+            <span class="mono" id="valCycles">300 cycles</span>
+          </div>
+          <input type="range" id="sliderCycles" min="0" max="1500" step="10" value="300" />
+        </div>
+
+        <div class="telemetry-control">
+          <div class="telemetry-control-head">
+            <label for="sliderCrate">Discharge Rate (C-rate)</label>
+            <span class="mono" id="valCrate">1.1 C</span>
+          </div>
+          <input type="range" id="sliderCrate" min="0.2" max="3.0" step="0.1" value="1.1" />
+        </div>
+
+        <div class="telemetry-control">
+          <div class="telemetry-control-head">
+            <label for="sliderAge">Calendar Age</label>
+            <span class="mono" id="valAge">0.0 years</span>
+          </div>
+          <input type="range" id="sliderAge" min="0" max="5" step="0.1" value="0.0" />
+        </div>
+
+        <div class="telemetry-control">
+          <div class="telemetry-control-head">
+            <label for="sliderTemp">Ambient Temperature</label>
+            <span class="mono" id="valTemp">25°C</span>
+          </div>
+          <input type="range" id="sliderTemp" min="-10" max="45" step="1" value="25" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
         <!-- ===== ANIMATED TERMINAL / READOUT MOVED BELOW TESTER FOR SEO ===== -->
         <section class="section section-alt" id="terminal-section">
             <div class="container">
