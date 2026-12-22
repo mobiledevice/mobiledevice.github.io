@@ -808,3 +808,212 @@ img, svg { max-width: 100%; display: block; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { justify-content: center; }
 }
+
+/* ==========================================================================
+   Battery Discharge & Degradation Telemetry Section
+   ========================================================================== */
+.telemetry-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.telemetry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.telemetry-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lg-line {
+  width: 16px;
+  height: 2px;
+  display: inline-block;
+  border-radius: 2px;
+}
+.lg-current { background: var(--blue); }
+.lg-baseline { border-top: 2px dashed var(--muted); height: 0; }
+.lg-cutoff { border-top: 2px dashed var(--red, #DA3633); height: 0; }
+.lg-swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+.lg-fade { background: #D97742; }
+
+.telemetry-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.telemetry-pause-btn:hover { border-color: var(--ink); }
+.telemetry-pause-btn:active { transform: translateY(1px); }
+.telemetry-pause-btn[aria-pressed="true"] {
+  background: var(--blue-dim);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.telemetry-chart-wrap {
+  position: relative;
+  padding: 12px 20px 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.telemetry-y-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 6px 38px;
+}
+
+#batteryCurveCanvas {
+  width: 100%;
+  height: 310px;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.telemetry-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.telemetry-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+
+.telemetry-kpi {
+  padding: 18px 20px;
+  text-align: center;
+  border-right: 1px solid var(--border-soft);
+}
+.telemetry-kpi:last-child { border-right: none; }
+
+.telemetry-kpi-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.telemetry-kpi-value {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.telemetry-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 32px;
+  padding: 24px 28px 28px;
+  background: var(--surface);
+}
+
+.telemetry-control--full { grid-column: 1 / -1; }
+
+.telemetry-control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.telemetry-control-head label {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.telemetry-control-head span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.telemetry-controls input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--blue) 0%,
+    var(--blue) var(--pct, 50%),
+    var(--surface-sunken) var(--pct, 50%),
+    var(--surface-sunken) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.telemetry-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(27, 31, 35, 0.28);
+  transition: transform 0.12s ease;
+}
+.telemetry-controls input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.telemetry-controls input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(27, 31, 35, 0.28);
+}
+
+@media (max-width: 720px) {
+  .telemetry-top { padding: 14px 16px; }
+  .telemetry-legend { gap: 10px 14px; font-size: 12px; }
+  #batteryCurveCanvas { height: 250px; }
+  .telemetry-kpis { grid-template-columns: 1fr; }
+  .telemetry-kpi { border-right: none; border-bottom: 1px solid var(--border-soft); }
+  .telemetry-kpi:last-child { border-bottom: none; }
+  .telemetry-controls { grid-template-columns: 1fr; padding: 18px 16px 22px; gap: 18px; }
+}
