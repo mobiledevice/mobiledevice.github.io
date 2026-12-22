@@ -2087,7 +2087,7 @@
         })();
     </script>
     <script>
-        (function () {
+      (function () {
   'use strict';
 
   const canvas = document.getElementById('batteryCurveCanvas');
@@ -2095,9 +2095,10 @@
 
   const ctx = canvas.getContext('2d');
   const toggleBtn = document.getElementById('telemetryToggleBtn');
-  const toggleIcon = document.getElementById('telemetryToggleIcon');
   const toggleLabel = document.getElementById('telemetryToggleLabel');
+  const statusPill = document.getElementById('btStatusPill');
   const tooltip = document.getElementById('telemetryTooltip');
+  const presetBtns = document.querySelectorAll('.bt-chip[data-preset]');
 
   const sliders = {
     discharge: document.getElementById('sliderDischarge'),
@@ -2121,6 +2122,13 @@
     energy: document.getElementById('kpiEnergy')
   };
 
+  const PRESETS = {
+    fresh:  { dischargePct: 35, cycles: 20,  crate: 0.7, age: 0.1, temp: 25 },
+    normal: { dischargePct: 62, cycles: 300, crate: 1.1, age: 0.0, temp: 25 },
+    aged:   { dischargePct: 72, cycles: 950, crate: 1.6, age: 3.0, temp: 28 },
+    cold:   { dischargePct: 55, cycles: 350, crate: 1.4, age: 1.0, temp: 2 }
+  };
+
   const NOMINAL_CAPACITY_MAH = 3200;
   const CUTOFF_VOLTAGE = 2.80;
   const V_MIN = 2.50;
@@ -2138,13 +2146,9 @@
 
   const prefersReducedMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    state.playing = false;
-  }
+  if (prefersReducedMotion) state.playing = false;
 
-  function clamp(v, min, max) {
-    return Math.max(min, Math.min(max, v));
-  }
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
   function syncSliderFills() {
     Object.keys(sliders).forEach((key) => {
@@ -2152,8 +2156,7 @@
       const min = parseFloat(el.min);
       const max = parseFloat(el.max);
       const val = parseFloat(el.value);
-      const pct = ((val - min) / (max - min)) * 100;
-      el.style.setProperty('--pct', pct.toFixed(1) + '%');
+      el.style.setProperty('--pct', (((val - min) / (max - min)) * 100).toFixed(1) + '%');
     });
   }
 
@@ -2171,26 +2174,9 @@
       Math.max(0, 25 - state.temp) * 0.003;
 
     const soc = clamp(1 - currentMah / Math.max(cutoffMah, 1), 0, 1);
-    const ocv = 3.35 + 0.78 * Math.pow(soc, 0.65) + 0.08 * Math.exp(-12 * (1 - soc));
-    const kneeDrop = currentMah > cutoffMah * 0.84
-      ? Math.pow((currentMah - cutoffMah * 0.84) / Math.max(cutoffMah * 0.16, 1), 2.2) * 0.62
-      : 0;
-
-    const voltage = clamp(ocv + irSag - kneeDrop, CUTOFF_VOLTAGE, 4.22);
-    const avgVoltage = 3.64 + (voltage - 3.52) * 0.35;
-    const energyWh = (currentMah / 1000) * avgVoltage;
     const remainingChargePct = Math.round(soc * 100);
 
-    return {
-      soh,
-      maxCapacityMah,
-      cutoffMah,
-      currentMah,
-      irSag,
-      voltage,
-      energyWh,
-      remainingChargePct
-    };
+    return { soh, cutoffMah, currentMah, irSag, remainingChargePct };
   }
 
   function baselineVoltageAt(mah) {
@@ -2223,7 +2209,7 @@
     const h = rect.height;
     if (w <= 0 || h <= 0) return;
 
-    const pad = { top: 26, right: 20, bottom: 42, left: 48 };
+    const pad = { top: 18, right: 16, bottom: 26, left: 42 };
     const plotW = Math.max(10, w - pad.left - pad.right);
     const plotH = Math.max(10, h - pad.top - pad.bottom);
 
@@ -2231,61 +2217,40 @@
     const yForV = (v) => pad.top + (1 - (v - V_MIN) / (V_MAX - V_MIN)) * plotH;
 
     const m = computeMetrics();
-
     ctx.clearRect(0, 0, w, h);
 
-    // Plot background
-    ctx.fillStyle = '#F6F8FA';
-    ctx.fillRect(pad.left, pad.top, plotW, plotH);
-
-    // Capacity fade / cutoff shaded zone
+    // Subtle fade zone
     const cutoffX = xForMah(m.cutoffMah);
     if (cutoffX < pad.left + plotW) {
-      ctx.fillStyle = 'rgba(217, 119, 66, 0.14)';
+      const fadeGrad = ctx.createLinearGradient(cutoffX, 0, pad.left + plotW, 0);
+      fadeGrad.addColorStop(0, 'rgba(249, 115, 22, 0.16)');
+      fadeGrad.addColorStop(1, 'rgba(249, 115, 22, 0.05)');
+      ctx.fillStyle = fadeGrad;
       ctx.fillRect(cutoffX, pad.top, pad.left + plotW - cutoffX, plotH);
     }
 
-    // Horizontal grid & Y labels
-    ctx.font = '11.5px "JetBrains Mono", monospace';
+    // Minimal hairline grid
+    ctx.font = '11px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     [2.6, 3.0, 3.4, 3.8, 4.2].forEach((v) => {
       const y = yForV(v);
-      ctx.strokeStyle = '#E7EBEF';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(pad.left, y);
       ctx.lineTo(pad.left + plotW, y);
       ctx.stroke();
 
-      ctx.fillStyle = '#6E7681';
+      ctx.fillStyle = '#64748B';
       ctx.fillText(v.toFixed(1), pad.left - 8, y);
     });
-
-    // Vertical grid & X labels
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    [0, 800, 1600, 2400, 3200].forEach((mah) => {
-      const x = xForMah(mah);
-      ctx.strokeStyle = '#E7EBEF';
-      ctx.beginPath();
-      ctx.moveTo(x, pad.top);
-      ctx.lineTo(x, pad.top + plotH);
-      ctx.stroke();
-
-      ctx.fillStyle = '#6E7681';
-      ctx.fillText(String(mah), x, pad.top + plotH + 8);
-    });
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#33393F';
-    ctx.fillText('Discharge Capacity (mAh)', pad.left + plotW, pad.top + plotH + 25);
 
     // Cutoff voltage line
     const cutoffY = yForV(CUTOFF_VOLTAGE);
     ctx.save();
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = '#DA3633';
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.7)';
     ctx.lineWidth = 1.25;
     ctx.beginPath();
     ctx.moveTo(pad.left, cutoffY);
@@ -2293,31 +2258,10 @@
     ctx.stroke();
     ctx.restore();
 
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'bottom';
-    ctx.fillStyle = '#DA3633';
-    ctx.fillText('2.80V Cutoff', pad.left + 8, cutoffY - 4);
-
-    // 80% EOL marker
-    const eolX = xForMah(NOMINAL_CAPACITY_MAH * 0.8);
-    ctx.save();
-    ctx.setLineDash([2, 4]);
-    ctx.strokeStyle = '#8B949E';
-    ctx.beginPath();
-    ctx.moveTo(eolX, pad.top);
-    ctx.lineTo(eolX, pad.top + plotH);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'bottom';
-    ctx.fillStyle = '#6E7681';
-    ctx.fillText('80% End-of-Life (EOL)', eolX - 6, pad.top + plotH - 6);
-
-    // Cutoff vertical callout
+    // Vertical cutoff label
     ctx.save();
     ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = '#BC4C00';
+    ctx.strokeStyle = 'rgba(234, 88, 12, 0.75)';
     ctx.beginPath();
     ctx.moveTo(cutoffX, pad.top);
     ctx.lineTo(cutoffX, pad.top + plotH);
@@ -2326,94 +2270,59 @@
 
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = '#BC4C00';
-    ctx.fillText('Cutoff: ' + Math.round(m.cutoffMah) + ' mAh', Math.min(cutoffX - 6, pad.left + plotW - 6), pad.top + 6);
+    ctx.fillStyle = '#C2410C';
+    ctx.fillText('Cutoff ' + Math.round(m.cutoffMah) + ' mAh', Math.min(cutoffX - 6, pad.left + plotW - 4), pad.top + 4);
 
     // Fresh baseline curve
     ctx.save();
-    ctx.setLineDash([5, 4]);
-    ctx.strokeStyle = '#6E7681';
-    ctx.lineWidth = 1.6;
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = '#94A3B8';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     for (let i = 0; i <= 80; i++) {
       const mah = (i / 80) * NOMINAL_CAPACITY_MAH;
       const x = xForMah(mah);
       const y = yForV(baselineVoltageAt(mah));
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
     ctx.stroke();
     ctx.restore();
 
-    // Current state filled area + curve
-    const steps = 80;
+    // Current curve + soft indigo-blue gradient fill
     const pts = [];
-    for (let i = 0; i <= steps; i++) {
-      const mah = (i / steps) * m.currentMah;
+    for (let i = 0; i <= 80; i++) {
+      const mah = (i / 80) * m.currentMah;
       pts.push({ x: xForMah(mah), y: yForV(currentVoltageAt(mah, m)) });
     }
 
     if (pts.length > 1) {
-      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
-      grad.addColorStop(0, 'rgba(9, 105, 218, 0.22)');
-      grad.addColorStop(1, 'rgba(9, 105, 218, 0.03)');
+      const areaGrad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      areaGrad.addColorStop(0, 'rgba(79, 70, 229, 0.24)');
+      areaGrad.addColorStop(0.65, 'rgba(9, 105, 218, 0.08)');
+      areaGrad.addColorStop(1, 'rgba(9, 105, 218, 0.0)');
 
       ctx.beginPath();
       ctx.moveTo(pts[0].x, cutoffY);
       pts.forEach((p) => ctx.lineTo(p.x, p.y));
       ctx.lineTo(pts[pts.length - 1].x, cutoffY);
       ctx.closePath();
-      ctx.fillStyle = grad;
+      ctx.fillStyle = areaGrad;
       ctx.fill();
+
+      const strokeGrad = ctx.createLinearGradient(pad.left, 0, pad.left + plotW, 0);
+      strokeGrad.addColorStop(0, '#4F46E5');
+      strokeGrad.addColorStop(1, '#0969DA');
 
       ctx.beginPath();
       pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-      ctx.strokeStyle = '#0969DA';
-      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = strokeGrad;
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.stroke();
     }
 
-    // IR Voltage Sag bracket near start
-    const sagX = pad.left + 16;
-    const sagTop = yForV(baselineVoltageAt(20));
-    const sagBot = yForV(currentVoltageAt(20, m));
-    if (Math.abs(sagBot - sagTop) > 6) {
-      ctx.strokeStyle = '#1B1F23';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(sagX - 4, sagTop);
-      ctx.lineTo(sagX + 4, sagTop);
-      ctx.moveTo(sagX, sagTop);
-      ctx.lineTo(sagX, sagBot);
-      ctx.moveTo(sagX - 4, sagBot);
-      ctx.lineTo(sagX + 4, sagBot);
-      ctx.stroke();
-
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#1B1F23';
-      ctx.fillText('IR Voltage Sag: ' + m.irSag.toFixed(2) + 'V', sagX + 9, (sagTop + sagBot) / 2);
-    }
-
-    // Charge / SOH pill badge
-    const pillText = m.remainingChargePct + '% Charge · ' + Math.round(m.soh) + '% SOH';
-    ctx.font = '600 11.5px "JetBrains Mono", monospace';
-    const pillW = ctx.measureText(pillText).width + 22;
-    const pillX = pad.left + plotW * 0.34 - pillW / 2;
-    const pillY = pad.top + 8;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = '#D7DCE1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(pillX, pillY, pillW, 24, 6);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#1B1F23';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(pillText, pillX + pillW / 2, pillY + 12);
-
-    // Active point marker + crosshair
+    // Active glowing node
     const activeMah = state.hoverCapacity !== null
       ? clamp(state.hoverCapacity, 0, m.currentMah)
       : m.currentMah;
@@ -2421,107 +2330,91 @@
     const activeX = xForMah(activeMah);
     const activeY = yForV(activeV);
 
-    ctx.save();
-    ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = 'rgba(9, 105, 218, 0.5)';
     ctx.beginPath();
-    ctx.moveTo(activeX, activeY);
-    ctx.lineTo(activeX, pad.top + plotH);
-    ctx.moveTo(pad.left, activeY);
-    ctx.lineTo(activeX, activeY);
-    ctx.stroke();
-    ctx.restore();
+    ctx.arc(activeX, activeY, 11, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(79, 70, 229, 0.18)';
+    ctx.fill();
 
     ctx.beginPath();
     ctx.arc(activeX, activeY, 5.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#0969DA';
+    ctx.fillStyle = '#4F46E5';
     ctx.fill();
     ctx.lineWidth = 2.5;
     ctx.strokeStyle = '#FFFFFF';
     ctx.stroke();
 
-    // Update KPI readouts
+    // Update UI readouts
+    statusPill.textContent = m.remainingChargePct + '% Charge · ' + Math.round(m.soh) + '% SOH';
     kpis.voltage.textContent = activeV.toFixed(2) + ' V';
     kpis.soh.textContent = m.soh.toFixed(1) + '%';
     kpis.energy.textContent = ((activeMah / 1000) * 3.73).toFixed(2) + ' Wh';
 
-    // Position floating callout
-    const badgeText = activeV.toFixed(2) + 'V · ' + Math.round(activeMah) + 'mAh';
-    tooltip.textContent = badgeText;
+    tooltip.textContent = activeV.toFixed(2) + 'V · ' + Math.round(activeMah) + 'mAh · Sag ' + m.irSag.toFixed(2) + 'V';
     tooltip.hidden = false;
-    const leftPos = clamp(activeX - 42, pad.left, pad.left + plotW - 120);
-    const topPos = clamp(activeY - 36, 4, pad.top + plotH - 26);
-    tooltip.style.left = leftPos + 'px';
-    tooltip.style.top = topPos + 'px';
+    tooltip.style.left = clamp(activeX - 75, pad.left, Math.max(pad.left, pad.left + plotW - 190)) + 'px';
+    tooltip.style.top = clamp(activeY - 40, 2, pad.top + plotH - 28) + 'px';
   }
 
   function syncLabels() {
-    labels.discharge.textContent = state.dischargePct + '%';
+    labels.discharge.textContent = Math.round(state.dischargePct) + '%';
     labels.cycles.textContent = state.cycles + ' cycles';
     labels.crate.textContent = state.crate.toFixed(1) + ' C';
-    labels.age.textContent = state.age.toFixed(1) + ' years';
+    labels.age.textContent = state.age.toFixed(1) + ' yrs';
     labels.temp.textContent = state.temp + '°C';
     syncSliderFills();
   }
 
-  function bindSliders() {
-    sliders.discharge.addEventListener('input', (e) => {
-      state.dischargePct = parseFloat(e.target.value);
-      syncLabels();
-      draw();
-    });
-    sliders.cycles.addEventListener('input', (e) => {
-      state.cycles = parseFloat(e.target.value);
-      syncLabels();
-      draw();
-    });
-    sliders.crate.addEventListener('input', (e) => {
-      state.crate = parseFloat(e.target.value);
-      syncLabels();
-      draw();
-    });
-    sliders.age.addEventListener('input', (e) => {
-      state.age = parseFloat(e.target.value);
-      syncLabels();
-      draw();
-    });
-    sliders.temp.addEventListener('input', (e) => {
-      state.temp = parseFloat(e.target.value);
-      syncLabels();
-      draw();
-    });
+  function applyPreset(name) {
+    const p = PRESETS[name];
+    if (!p) return;
+    Object.assign(state, p);
+    sliders.discharge.value = String(p.dischargePct);
+    sliders.cycles.value = String(p.cycles);
+    sliders.crate.value = String(p.crate);
+    sliders.age.value = String(p.age);
+    sliders.temp.value = String(p.temp);
+    presetBtns.forEach((b) => b.classList.toggle('active', b.dataset.preset === name));
+    syncLabels();
+    draw();
   }
 
-  function bindHover() {
-    canvas.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const padLeft = 48;
-      const plotW = Math.max(10, rect.width - padLeft - 20);
-      const x = e.clientX - rect.left;
-      const ratio = clamp((x - padLeft) / plotW, 0, 1);
-      state.hoverCapacity = ratio * NOMINAL_CAPACITY_MAH;
-      draw();
-    });
-    canvas.addEventListener('pointerleave', () => {
-      state.hoverCapacity = null;
-      draw();
-    });
-  }
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+  });
 
-  function bindPause() {
-    toggleBtn.addEventListener('click', () => {
-      state.playing = !state.playing;
-      toggleBtn.setAttribute('aria-pressed', String(!state.playing));
-      toggleIcon.textContent = state.playing ? '❚❚' : '▶';
-      toggleLabel.textContent = state.playing ? 'Pause' : 'Play';
+  Object.keys(sliders).forEach((key) => {
+    const stateKey = key === 'discharge' ? 'dischargePct' : key;
+    sliders[key].addEventListener('input', (e) => {
+      state[stateKey] = parseFloat(e.target.value);
+      presetBtns.forEach((b) => b.classList.remove('active'));
+      syncLabels();
+      draw();
     });
-  }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const padLeft = 42;
+    const plotW = Math.max(10, rect.width - padLeft - 16);
+    state.hoverCapacity = clamp((e.clientX - rect.left - padLeft) / plotW, 0, 1) * NOMINAL_CAPACITY_MAH;
+    draw();
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    state.hoverCapacity = null;
+    draw();
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    state.playing = !state.playing;
+    toggleBtn.setAttribute('aria-pressed', String(!state.playing));
+    toggleLabel.textContent = state.playing ? 'Pause' : 'Play';
+  });
 
   let lastTs = null;
   function tick(ts) {
     if (lastTs !== null && state.playing) {
-      const dt = (ts - lastTs) / 1000;
-      state.dischargePct += dt * 4.5;
+      state.dischargePct += ((ts - lastTs) / 1000) * 4.5;
       if (state.dischargePct > 100) state.dischargePct = 0;
       sliders.discharge.value = String(Math.round(state.dischargePct));
       syncLabels();
@@ -2531,7 +2424,6 @@
     requestAnimationFrame(tick);
   }
 
-  // Optional hook so checkBattery() in battery-test.html can sync real readings
   window.BatteryTelemetry = {
     syncFromTest({ level, charging, health }) {
       if (typeof level === 'number') {
@@ -2539,16 +2431,15 @@
         sliders.discharge.value = String(state.dischargePct);
       }
       if (typeof health === 'number') {
-        const targetFade = clamp(100 - health, 0, 50);
-        state.cycles = Math.round((targetFade / 0.024) / 10) * 10;
-        sliders.cycles.value = String(clamp(state.cycles, 0, 1500));
+        state.cycles = clamp(Math.round(((clamp(100 - health, 0, 50)) / 0.024) / 10) * 10, 0, 1500);
+        sliders.cycles.value = String(state.cycles);
       }
       if (typeof charging === 'boolean') {
         state.playing = !charging && !prefersReducedMotion;
         toggleBtn.setAttribute('aria-pressed', String(!state.playing));
-        toggleIcon.textContent = state.playing ? '❚❚' : '▶';
         toggleLabel.textContent = state.playing ? 'Pause' : 'Play';
       }
+      presetBtns.forEach((b) => b.classList.remove('active'));
       syncLabels();
       draw();
     }
@@ -2556,9 +2447,6 @@
 
   resizeCanvas();
   syncLabels();
-  bindSliders();
-  bindHover();
-  bindPause();
   window.addEventListener('resize', () => {
     resizeCanvas();
     draw();
