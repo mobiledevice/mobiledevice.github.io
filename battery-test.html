@@ -14,8 +14,8 @@
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Battery Health Check — Test Phone Battery Health Online | Battery Tester</title>
-    <meta name="description" content="Run a free battery health check online. Check your phone battery level, charging status, and estimated battery health. Test battery health in seconds — no app install." />
+    <title>Battery Health Check — Test Your Phone Battery Online</title>
+    <meta name="description" content="Check your phone's battery level, charging status, and estimated health in seconds. Free browser-based battery test — no app, no install." />
     <meta name="keywords" content="battery health check, battery test, phone battery health, battery health test, check battery health, battery status, battery level test, phone battery checker" />
     <meta name="author" content="Mobile Device Testing Suite" />
     <link rel="canonical" href="https://mobiledevice.github.io/battery-test" />
@@ -24,15 +24,15 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mobile Device Testing Suite" />
-    <meta property="og:title" content="Battery Health Check — Test Phone Battery Health Online" />
-    <meta property="og:description" content="Check your phone battery level, charging status, and estimated battery health. Free browser-based battery health test for iPhone, Android, and more." />
+    <meta property="og:title" content="Battery Health Check — Test Your Phone Battery Online" />
+    <meta property="og:description" content="Check your phone's battery level, charging status, and estimated health in seconds. Free browser-based battery test — no app, no install." />
     <meta property="og:url" content="https://mobiledevice.github.io/battery-test" />
     <meta property="og:image" content="https://mobiledevice.github.io/images/og-image.png" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Battery Health Check — Test Phone Battery Health Online" />
-    <meta name="twitter:description" content="Check your phone battery level, charging status, and estimated battery health. Free browser-based battery health test." />
+    <meta name="twitter:title" content="Battery Health Check — Test Your Phone Battery Online" />
+    <meta name="twitter:description" content="Check your phone's battery level, charging status, and estimated health in seconds. Free browser-based battery test — no app, no install." />
     <meta name="twitter:image" content="https://mobiledevice.github.io/images/og-image.png" />
 
     <meta name="robots" content="index, follow" />
@@ -1110,7 +1110,7 @@
             "@type": "WebApplication",
             "name": "Battery Health Check Tool",
             "url": "https://mobiledevice.github.io/battery-test",
-            "description": "A free browser-based tool to check your phone battery level, charging status, and estimated battery health. Works on iPhone, Android, and all modern devices.",
+            "description": "A free browser-based tool to check your phone battery level, charging status, and estimated battery health. Runs in modern browsers on iPhone, Android, and desktop.",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any (runs in browser)",
             "offers": {
@@ -1167,14 +1167,14 @@
                 "name": "Does this work as an iPhone battery health test?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The tool works on iPhone, iPad, and iPod touch through Safari. It reads battery data using the Battery Status API and provides health estimates."
+                    "text": "Yes. The tool runs on iPhone, iPad, and iPod touch in Safari. Because Safari doesn't expose live battery telemetry, the tool shows an estimate based on your charge level and usage. For definitive iPhone health, cross-check Settings, Battery, Battery Health."
                 }
             }, {
                 "@type": "Question",
                 "name": "Is the battery health check free to use?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The battery health check is completely free, with no signup, no ads, and no data collected."
+                    "text": "Yes. The battery health check is free and requires no signup. Your battery readings stay on your device and are never uploaded."
                 }
             }, {
                 "@type": "Question",
@@ -1208,7 +1208,7 @@
                     </div>
                     <div class="hero-meta">
                         <span><span class="dot"></span> No install</span>
-                        <span><span class="dot"></span> Real-time data</span>
+                        <span><span class="dot"></span> Instant results</span>
                         <span><span class="dot"></span> Health estimate</span>
                     </div>
                 </div>
@@ -1221,7 +1221,7 @@
                 <div class="section-head reveal is-visible">
                     <span class="eyebrow">the test</span>
                     <h2>Check your phone battery health</h2>
-                    <p>View your current battery level, charging status, and estimated health score. The tool reads real-time data from your device.</p>
+                    <p>View your current battery level, charging status, and estimated health score. The tool reads live data from your device where supported.</p>
                 </div>
 
                 <div class="reveal is-visible">
@@ -1237,7 +1237,7 @@
                             <div class="fill" id="healthMeter" style="width:0%;"></div>
                         </div>
                         <div style="font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:4px;">
-                            Health Score: <span id="healthScoreDisplay">--</span>%
+                            Estimated Health Score: <span id="healthScoreDisplay">--</span>%
                         </div>
 
                         <!-- Ad shown inside the battery results, right after the health score bar -->
@@ -1258,7 +1258,7 @@
                         <button class="btn btn-ghost" id="btnRefresh">🔄 Refresh</button>
                     </div>
 
-                    <div id="batteryResult" style="margin-top:16px;display:none;">
+                    <div id="batteryResult" style="margin-top:16px;display:none;" aria-live="polite">
                         <span class="result-badge pending" id="resultBadge">⏳ Testing…</span>
                         <p id="resultMessage" style="margin-top:10px;font-size:15px;"></p>
                     </div>
@@ -1452,7 +1452,7 @@
                     <div class="step-card reveal is-visible">
                         <span class="num">1</span>
                         <h4>Open the test</h4>
-                        <p>Tap "Check Battery" to start the test. The tool will read your device's battery data.</p>
+                        <p>Tap "Check Battery" to start the test. The tool will read available battery data from your device.</p>
                     </div>
                     <div class="step-card reveal is-visible">
                         <span class="num">2</span>
@@ -1590,7 +1590,7 @@
         <div class="section-head reveal is-visible">
             <span class="eyebrow">iphone focus</span>
             <h2>Battery health check iPhone: test your iPhone battery online</h2>
-            <p>Need a <strong>battery health check iPhone</strong> owners can trust? This browser-based tool lets you <strong>test iPhone battery health</strong> directly in Safari — no third-party apps, no jailbreak, no data collection.</p>
+            <p>Need a <strong>battery health check iPhone</strong> owners can trust? This browser-based tool lets you <strong>test iPhone battery health</strong> directly in Safari — no third-party apps, no jailbreak, nothing uploaded.</p>
         </div>
 
         <div class="step-guide">
@@ -1673,11 +1673,11 @@
                     </div>
                     <div class="faq-item reveal is-visible">
                         <button class="faq-question" aria-expanded="false">Does this work as an iPhone battery health test?<span class="faq-icon mono">+</span></button>
-                        <div class="faq-answer"><p>Yes. The tool works on iPhone, iPad, and iPod touch through Safari. It reads battery data using the Battery Status API and provides health estimates.</p></div>
+                        <div class="faq-answer"><p>Yes — the tool runs on iPhone, iPad, and iPod touch in Safari. Because Safari doesn't expose live battery telemetry, the tool shows an estimate based on your charge level and usage. For definitive iPhone health, cross-check Settings → Battery → Battery Health.</p></div>
                     </div>
                     <div class="faq-item reveal is-visible">
                         <button class="faq-question" aria-expanded="false">Is the battery health check free to use?<span class="faq-icon mono">+</span></button>
-                        <div class="faq-answer"><p>Yes. The <strong>battery health check</strong> is completely free, with no signup, no ads, and no data collected.</p></div>
+                        <div class="faq-answer"><p>Yes. The <strong>battery health check</strong> is free and requires no signup. Your battery readings stay on your device and are never uploaded.</p></div>
                     </div>
                     <div class="faq-item reveal is-visible">
                         <button class="faq-question" aria-expanded="false">What should I look for when checking battery health?<span class="faq-icon mono">+</span></button>
@@ -1791,7 +1791,7 @@
                 }
             }
 
-            // Estimate battery health
+            // Estimate battery health (deterministic — same inputs give same result)
             function estimateHealth(level, charging, dischargingTime) {
                 let healthEstimate = 85;
 
@@ -1815,10 +1815,7 @@
                     healthEstimate = Math.min(healthEstimate, normalized);
                 }
 
-                const variation = 5 - Math.random() * 10;
-                healthEstimate = Math.min(100, Math.max(30, healthEstimate + variation));
-
-                return Math.round(healthEstimate);
+                return Math.round(Math.min(100, Math.max(30, healthEstimate)));
             }
 
             // ── Results-area ad (pushed once, lazily) ──────────────
@@ -1848,11 +1845,14 @@
                         dischargingTime: simulatedCharging ? null : 18000 + Math.random() * 7200
                     };
 
-                    healthScore = 60 + Math.floor(Math.random() * 35);
+                    // Deterministic health for a given simulated level
+                    healthScore = Math.round(75 + simulatedLevel * 15);
 
-                    updateUI(simulatedLevel, simulatedCharging, healthScore);
-                    readoutDevice.textContent = 'Simulated data';
-                    readoutViewport.textContent = healthScore + '%';
+                    updateUI(simulatedLevel, simulatedCharging, healthScore, true);
+                    readoutDevice.textContent = 'Estimated (no live API)';
+                    readoutViewport.textContent = '~' + healthScore + '%';
+
+                    lastUpdate = new Date();
 
                     // Small delay so the slot has a chance to lay out
                     setTimeout(pushBatteryResultAd, 50);
@@ -1875,7 +1875,7 @@
             }
 
             // Update UI
-            function updateUI(level, charging, health) {
+            function updateUI(level, charging, health, simulated = false) {
                 const percent = Math.round(level * 100);
 
                 batteryLevel.style.width = percent + '%';
@@ -1893,7 +1893,10 @@
 
                 batteryPercentage.textContent = percent + '%';
 
-                if (charging) {
+                if (simulated) {
+                    batteryStatus.textContent = 'ℹ️ Estimated — live battery data unavailable in this browser';
+                    batteryStatus.className = 'battery-status-text';
+                } else if (charging) {
                     batteryStatus.textContent = '⚡ Charging — connected to power';
                     batteryStatus.className = 'battery-status-text charging';
                 } else {
@@ -1919,8 +1922,13 @@
                 else if (percent > 20) statLevel.classList.add('medium');
                 else statLevel.classList.add('low');
 
-                statCharging.textContent = charging ? '⚡ Charging' : '🔋 Not charging';
-                statCharging.style.color = charging ? 'var(--blue)' : 'var(--muted)';
+                if (simulated) {
+                    statCharging.textContent = 'Estimated';
+                    statCharging.style.color = 'var(--muted)';
+                } else {
+                    statCharging.textContent = charging ? '⚡ Charging' : '🔋 Not charging';
+                    statCharging.style.color = charging ? 'var(--blue)' : 'var(--muted)';
+                }
 
                 statHealth.textContent = health + '%';
                 statHealth.className = 'num';
@@ -1931,31 +1939,33 @@
                 const now = new Date();
                 statTime.textContent = now.toLocaleTimeString();
 
-                updateResult(percent, charging, health);
+                updateResult(percent, charging, health, simulated);
             }
 
             // Update result
-            function updateResult(percent, charging, health) {
+            function updateResult(percent, charging, health, simulated = false) {
                 resultDiv.style.display = 'block';
 
                 if (health >= 80) {
                     resultBadge.className = 'result-badge pass';
                     resultBadge.textContent = '✅ Good battery health';
-                    resultMsg.textContent = 'Your battery health is ' + health +
+                    resultMsg.textContent = 'Your estimated battery health is ' + health +
                         '%. The battery is in good condition. Keep up the good charging habits!';
                 } else if (health >= 60) {
                     resultBadge.className = 'result-badge warning';
                     resultBadge.textContent = '⚠️ Moderate battery health';
-                    resultMsg.textContent = 'Your battery health is ' + health +
+                    resultMsg.textContent = 'Your estimated battery health is ' + health +
                         '%. The battery is aging. Consider monitoring your battery usage and charging habits.';
                 } else {
                     resultBadge.className = 'result-badge fail';
                     resultBadge.textContent = '❌ Low battery health';
-                    resultMsg.textContent = 'Your battery health is ' + health +
+                    resultMsg.textContent = 'Your estimated battery health is ' + health +
                         '%. The battery is significantly degraded. Consider getting a battery replacement soon.';
                 }
 
-                if (charging) {
+                if (simulated) {
+                    resultMsg.textContent += ' This reading is an estimate — your browser did not expose live battery data.';
+                } else if (charging) {
                     resultMsg.textContent += ' Your device is currently charging.';
                 }
             }
